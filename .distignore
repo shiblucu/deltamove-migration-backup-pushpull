@@ -11,3 +11,4 @@ README.md
 CONTRIBUTING.md
 LICENSE
 *.zip
+.playwright-mcp
