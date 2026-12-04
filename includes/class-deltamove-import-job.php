@@ -286,13 +286,8 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 		if ( ! preg_match( '/^(DROP TABLE IF EXISTS |CREATE TABLE |INSERT INTO )`((?:[^`]|``)+)`/', $sql, $m ) ) {
 			throw new DeltaMove_Exception( esc_html( sprintf( /* translators: %s: detail. */ __( 'Unexpected statement in the backup database: %s', 'deltamove-migration-backup-pushpull' ), substr( $sql, 0, 80 ) ) ) );
 		}
-		$rest  = substr( $sql, strlen( $m[0] ) );
-		$shape = array(
-			'DROP TABLE IF EXISTS ' => '/^;$/',
-			'CREATE TABLE '         => '/^ \(.*;$/s',
-			'INSERT INTO '          => '/^ \(`(?:[^`]|``)+`(?:,\s*`(?:[^`]|``)+`)*\) VALUES \(.*;$/s',
-		);
-		if ( ! preg_match( $shape[ $m[1] ], $rest ) ) {
+		$rest = substr( $sql, strlen( $m[0] ) );
+		if ( ! self::is_plain_statement( $m[1], $rest ) ) {
 			throw new DeltaMove_Exception( esc_html( sprintf( /* translators: %s: detail. */ __( 'Unexpected statement in the backup database: %s', 'deltamove-migration-backup-pushpull' ), substr( $sql, 0, 80 ) ) ) );
 		}
 		$tmp = $this->tmp_name( str_replace( '``', '`', $m[2] ) );
@@ -312,6 +307,57 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 			$sql = preg_replace( '/\s(PAGE_CHECKSUM|TRANSACTIONAL)=\d+/i', '', $sql );
 		}
 		return $sql;
+	}
+
+	/**
+	 * Whether the rest of a dump statement is only what DeltaMove writes.
+	 *
+	 * A backup can come from another site, so its statements are not trusted.
+	 * An INSERT may hold nothing but rows of plain values (quoted text, hex,
+	 * numbers or NULL), so it cannot read from other tables. A CREATE TABLE
+	 * may not hold a query, a second statement or a comment that hides one.
+	 *
+	 * @param string $kind "DROP TABLE IF EXISTS ", "CREATE TABLE " or "INSERT INTO ".
+	 * @param string $rest The statement after the table name.
+	 * @return bool
+	 */
+	private static function is_plain_statement( $kind, $rest ) {
+		if ( 'DROP TABLE IF EXISTS ' === $kind ) {
+			return ';' === $rest;
+		}
+		if ( 'CREATE TABLE ' === $kind ) {
+			if ( ! preg_match( '/^ \(.*;$/s', $rest ) ) {
+				return false;
+			}
+			// Leave out names and quoted text, which may hold any word.
+			$code = preg_replace( '/`(?:[^`]++|``)*+`|\'(?:[^\'\\\\]++|\\\\.|\'\')*+\'|"(?:[^"\\\\]++|\\\\.|"")*+"/s', ' ', substr( $rest, 0, -1 ) );
+			if ( null === $code || preg_match( '/[\'"`;#]|--|\/\*(?![!M])|\b(?:SELECT|UNION|INTO|TABLE|LOAD_FILE|SLEEP|BENCHMARK)\b|\bVALUES\s+(?!LESS|IN\b)/i', $code ) ) {
+				return false;
+			}
+			return true;
+		}
+		// An INSERT is a column list, then VALUES, then rows of plain values.
+		if ( ! preg_match( '/\G \((?:`(?:[^`]|``)+`(?:,\s*`(?:[^`]|``)+`)*)\) VALUES /A', $rest, $head ) ) {
+			return false;
+		}
+		$pos   = strlen( $head[0] );
+		$len   = strlen( $rest );
+		$value = '(?:NULL|(?:_utf8mb4 )?0x[0-9a-fA-F]*+|-?\d++(?:\.\d++)?(?:[eE][-+]?\d++)?|\'(?:[^\'\\\\]++|\\\\.|\'\')*+\')';
+		$tuple = '/\G\(' . $value . '(?:,' . $value . ')*+\)/As';
+		while ( true ) {
+			if ( ! preg_match( $tuple, $rest, $t, 0, $pos ) ) {
+				return false;
+			}
+			$pos += strlen( $t[0] );
+			if ( $pos >= $len ) {
+				return false;
+			}
+			if ( ',' === $rest[ $pos ] ) {
+				++$pos;
+				continue;
+			}
+			return ';' === $rest[ $pos ] && $pos + 1 === $len;
+		}
 	}
 
 	/**

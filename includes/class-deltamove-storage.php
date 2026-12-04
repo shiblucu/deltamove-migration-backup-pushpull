@@ -49,13 +49,15 @@ class DeltaMove_Storage {
 	 *
 	 * A full-site backup has to start from the content folder itself, and
 	 * WordPress has no function that returns its path, so this is the one
-	 * place that reads WP_CONTENT_DIR. Plugins, themes, uploads and
-	 * must-use plugins are located with their own functions and constants.
+	 * place that reads the WP_CONTENT_DIR constant, by name through
+	 * constant() because it is always defined by WordPress core. Plugins,
+	 * themes, uploads and must-use plugins are located with their own
+	 * functions and constants.
 	 *
 	 * @return string
 	 */
 	public static function content_dir() {
-		return untrailingslashit( wp_normalize_path( WP_CONTENT_DIR ) );
+		return untrailingslashit( wp_normalize_path( constant( 'WP_CONTENT_DIR' ) ) );
 	}
 
 	/**
