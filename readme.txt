@@ -123,7 +123,7 @@ Not yet. Backups are made when you click Create backup or run `wp deltamove expo
 
 = Where are backups stored? =
 
-In the deltamove-backups folder inside the uploads folder (usually wp-content/uploads/deltamove-backups). DeltaMove leaves it out of every backup and restore. A folder of its own keeps backups, connection settings and unfinished transfers out of the media library and out of the database, so a restore never overwrites them and they are easy to find and delete. The folder is protected from direct web access on Apache and IIS, and backup file names contain a random part so they cannot be guessed on nginx.
+In DeltaMove's own folder inside the uploads folder, named after the plugin (usually wp-content/uploads/deltamove-migration-backup-pushpull). DeltaMove leaves it out of every backup and restore. A folder of its own keeps backups, connection settings and unfinished transfers out of the media library and out of the database, so a restore never overwrites them and they are easy to find and delete. The folder is protected from direct web access on Apache and IIS, and backup file names contain a random part so they cannot be guessed on nginx.
 
 = Which tables and data are included? =
 
@@ -177,7 +177,7 @@ After a pull that leaves out Media, DeltaMove remembers the other site's uploads
 
 = The download finished but the file is smaller than the backup =
 
-Some hosts stop a long request without telling the browser. In Chrome, Edge or Opera, use the Download button: it saves in small pieces and checks the size. In other browsers, use "Copy link" with a download manager, or copy the file from wp-content/uploads/deltamove-backups with SFTP. A restore refuses a cut-off file and says so.
+Some hosts stop a long request without telling the browser. In Chrome, Edge or Opera, use the Download button: it saves in small pieces and checks the size. In other browsers, use "Copy link" with a download manager, or copy the file from wp-content/uploads/deltamove-migration-backup-pushpull with SFTP. A restore refuses a cut-off file and says so.
 
 = My download manager only saves a file called admin.php =
 
@@ -214,6 +214,7 @@ DeltaMove verifies the certificates of live sites. For local addresses (.local, 
 == Changelog ==
 
 = 1.0.2 =
+* DeltaMove's folder in uploads is now named after the plugin: wp-content/uploads/deltamove-migration-backup-pushpull. The old deltamove-backups folder, with its backups and connections, is moved there automatically.
 * Connection keys are now stored as JSON data files with random names in the protected backups folder. Existing connections are carried over automatically.
 * A restore or undo never writes through a symbolic link that leads outside the site's folders.
 * Undo never deletes an original file it could not put back: it is kept in an "unrestored-" folder in the backups folder.

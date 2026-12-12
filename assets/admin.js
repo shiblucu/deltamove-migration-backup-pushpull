@@ -1055,7 +1055,7 @@
 				if ( e && e.name === 'AbortError' ) {
 					return;
 				}
-				showResult( 'error', '<p><strong>' + esc( __( 'Download failed.', 'deltamove-migration-backup-pushpull' ) ) + '</strong> ' + esc( ( e && e.message ) || '' ) + ' ' + esc( __( 'You can also copy the file from wp-content/uploads/deltamove-backups with SFTP or your host\'s file manager.', 'deltamove-migration-backup-pushpull' ) ) + '</p>' );
+				showResult( 'error', '<p><strong>' + esc( __( 'Download failed.', 'deltamove-migration-backup-pushpull' ) ) + '</strong> ' + esc( ( e && e.message ) || '' ) + ' ' + esc( __( 'You can also copy the file from wp-content/uploads/deltamove-migration-backup-pushpull with SFTP or your host\'s file manager.', 'deltamove-migration-backup-pushpull' ) ) + '</p>' );
 			} );
 	}
 
@@ -1149,7 +1149,7 @@
 				if ( r.failed ) {
 					html +=
 						'<p>' +
-						esc( sprintf( /* translators: %d: number of files. */ _n( '%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an "unrestored-" folder inside the deltamove-backups folder.', '%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an "unrestored-" folder inside the deltamove-backups folder.', r.failed, 'deltamove-migration-backup-pushpull' ), r.failed ) ) +
+						esc( sprintf( /* translators: %d: number of files. */ _n( '%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an "unrestored-" folder inside uploads/deltamove-migration-backup-pushpull.', '%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an "unrestored-" folder inside uploads/deltamove-migration-backup-pushpull.', r.failed, 'deltamove-migration-backup-pushpull' ), r.failed ) ) +
 						'</p>';
 				}
 				showResult( r.failed ? 'warning' : 'success', html );

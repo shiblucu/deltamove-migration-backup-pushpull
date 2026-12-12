@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T05:08:18+00:00\n"
+"POT-Creation-Date: 2026-12-12T05:53:27+00:00\n"
 "Project-Id-Version: DeltaMove – Migration, Backup & Push/Pull 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull\n"
 "X-Domain: deltamove-migration-backup-pushpull\n"
@@ -514,11 +514,11 @@ msgstr ""
 msgid "Backup complete"
 msgstr ""
 
-#: includes/class-deltamove-file-scanner.php:294
+#: includes/class-deltamove-file-scanner.php:299
 msgid "Could not write the file list."
 msgstr ""
 
-#: includes/class-deltamove-file-scanner.php:480
+#: includes/class-deltamove-file-scanner.php:485
 msgid "Could not write the file list. The disk may be full."
 msgstr ""
 
@@ -640,8 +640,8 @@ msgstr ""
 #. translators: %d: number of files.
 #: includes/class-deltamove-import-job.php:911
 #, php-format
-msgid "%d replaced file could not be put back. The original is kept in an \"unrestored-\" folder inside the deltamove-backups folder."
-msgid_plural "%d replaced files could not be put back. The originals are kept in an \"unrestored-\" folder inside the deltamove-backups folder."
+msgid "%d replaced file could not be put back. The original is kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
+msgid_plural "%d replaced files could not be put back. The originals are kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -757,7 +757,7 @@ msgstr ""
 
 #: includes/class-deltamove-remote-api.php:372
 #: includes/class-deltamove-rest.php:596
-#: includes/class-deltamove-storage.php:367
+#: includes/class-deltamove-storage.php:383
 msgid "Could not save the upload. The disk may be full."
 msgstr ""
 
@@ -894,39 +894,39 @@ msgid "Only a push or pull can be resumed."
 msgstr ""
 
 #. translators: %s: folder path.
-#: includes/class-deltamove-storage.php:97
+#: includes/class-deltamove-storage.php:113
 #: includes/class-deltamove-undo.php:81
 #, php-format
 msgid "Could not create folder %s. Check that the uploads folder is writable."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:155
+#: includes/class-deltamove-storage.php:171
 msgid "Invalid backup name."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:293
+#: includes/class-deltamove-storage.php:309
 msgid "DeltaMove needs 64-bit PHP, and this server runs 32-bit PHP. Ask your host to switch to 64-bit PHP."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:327
+#: includes/class-deltamove-storage.php:343
 msgid "Could not save the upload."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:350
+#: includes/class-deltamove-storage.php:366
 msgid "Invalid upload."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:353
+#: includes/class-deltamove-storage.php:369
 #: assets/admin.js:830
 msgid "Choose a .deltamove backup file."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:376
+#: includes/class-deltamove-storage.php:392
 msgid "The upload got mixed up. Please try again."
 msgstr ""
 
 #. translators: 1: space needed, 2: space free.
-#: includes/class-deltamove-storage.php:454
+#: includes/class-deltamove-storage.php:470
 #, php-format
 msgid "Not enough disk space: this needs about %1$s free, but the server has %2$s. Delete old backups or ask your host for more space."
 msgstr ""
@@ -1489,7 +1489,7 @@ msgid "Download failed."
 msgstr ""
 
 #: assets/admin.js:1058
-msgid "You can also copy the file from wp-content/uploads/deltamove-backups with SFTP or your host's file manager."
+msgid "You can also copy the file from wp-content/uploads/deltamove-migration-backup-pushpull with SFTP or your host's file manager."
 msgstr ""
 
 #. translators: %d: number of minutes.
@@ -1546,8 +1546,8 @@ msgstr ""
 #. translators: %d: number of files.
 #: assets/admin.js:1152
 #, js-format
-msgid "%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an \"unrestored-\" folder inside the deltamove-backups folder."
-msgid_plural "%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an \"unrestored-\" folder inside the deltamove-backups folder."
+msgid "%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
+msgid_plural "%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
 msgstr[0] ""
 msgstr[1] ""
 

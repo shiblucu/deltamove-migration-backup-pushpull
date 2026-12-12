@@ -72,6 +72,11 @@ class DeltaMove_File_Scanner {
 		if ( null !== $storage ) {
 			$paths[] = $storage;
 		}
+		// The folder's name before 1.0.2, in case it could not be renamed.
+		$legacy = self::relative( DeltaMove_Storage::legacy_dir() );
+		if ( null !== $legacy ) {
+			$paths[] = $legacy;
+		}
 		if ( null !== $plugin ) {
 			$paths[] = $plugin;
 		}

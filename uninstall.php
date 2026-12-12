@@ -3,7 +3,7 @@
  * Runs when the plugin is deleted from the Plugins screen.
  *
  * Removes working files only. Backup files are the site owner's data and can
- * be large and hard to recreate, so they are kept in wp-content/uploads/deltamove-backups
+ * be large and hard to recreate, so they are kept in wp-content/uploads/deltamove-migration-backup-pushpull
  * unless the DELTAMOVE_DELETE_BACKUPS_ON_UNINSTALL constant is true.
  *
  * @package DeltaMove
@@ -20,6 +20,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/class-deltamove-undo.php';
 
 delete_option( 'deltamove_exclude' );
 delete_option( 'deltamove_version' );
+delete_option( 'deltamove_folder_renamed' );
 delete_option( 'deltamove_clear_caches' );
 delete_option( 'deltamove_media_source' );
 wp_clear_scheduled_hook( 'deltamove_tidy' );

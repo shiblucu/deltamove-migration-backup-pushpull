@@ -908,7 +908,7 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 		DeltaMove_Undo::discard();
 		if ( $failed ) {
 			/* translators: %d: number of files. */
-			$this->log( sprintf( _n( '%d replaced file could not be put back. The original is kept in an "unrestored-" folder inside the deltamove-backups folder.', '%d replaced files could not be put back. The originals are kept in an "unrestored-" folder inside the deltamove-backups folder.', $failed, 'deltamove-migration-backup-pushpull' ), $failed ) );
+			$this->log( sprintf( _n( '%d replaced file could not be put back. The original is kept in an "unrestored-" folder inside uploads/deltamove-migration-backup-pushpull.', '%d replaced files could not be put back. The originals are kept in an "unrestored-" folder inside uploads/deltamove-migration-backup-pushpull.', $failed, 'deltamove-migration-backup-pushpull' ), $failed ) );
 		}
 	}
 

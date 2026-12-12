@@ -25,6 +25,12 @@ class DeltaMove_Storage {
 	/** Extension of backups made before the plugin was renamed (MoveKit 0.x). */
 	const LEGACY_EXT = 'movekit';
 
+	/** Name of DeltaMove's folder in uploads: the plugin's slug. */
+	const FOLDER = 'deltamove-migration-backup-pushpull';
+
+	/** The folder's name in uploads before version 1.0.2. */
+	const LEGACY_FOLDER = 'deltamove-backups';
+
 	/**
 	 * Folder holding backups.
 	 */
@@ -32,7 +38,7 @@ class DeltaMove_Storage {
 		static $default = null;
 		if ( null === $default ) {
 			$uploads = wp_upload_dir( null, false );
-			$default = untrailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) . '/deltamove-backups';
+			$default = untrailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) . '/' . self::FOLDER;
 		}
 		/**
 		 * Filters the folder where backups are stored.
@@ -41,6 +47,16 @@ class DeltaMove_Storage {
 		 */
 		$dir = apply_filters( 'deltamove_storage_dir', $default );
 		return rtrim( str_replace( '\\', '/', $dir ), '/' );
+	}
+
+	/**
+	 * Where versions before 1.0.2 kept their folder in uploads.
+	 *
+	 * @return string
+	 */
+	public static function legacy_dir() {
+		$uploads = wp_upload_dir( null, false );
+		return untrailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) . '/' . self::LEGACY_FOLDER;
 	}
 
 	/**

@@ -19,6 +19,9 @@ class DeltaMove_Upgrade {
 	/** Option holding the version whose upgrade steps have run. */
 	const OPTION = 'deltamove_version';
 
+	/** Option set once the folder in uploads has its current name. */
+	const FOLDER_OPTION = 'deltamove_folder_renamed';
+
 	/** The plugin's former option, hook and folder prefix. */
 	const LEGACY = 'movekit';
 
@@ -27,6 +30,15 @@ class DeltaMove_Upgrade {
 	 * Each step only acts when it finds what it carries over.
 	 */
 	public static function maybe_run() {
+		// Not tied to the version: some 1.0.2 builds still used the old name.
+		if ( ! get_option( self::FOLDER_OPTION ) ) {
+			update_option( self::FOLDER_OPTION, 1, true );
+			try {
+				self::from_uploads_folder();
+			} catch ( Throwable $e ) {
+				unset( $e ); // Never break a page load; the old folder is left as it was.
+			}
+		}
 		if ( DELTAMOVE_VERSION === get_option( self::OPTION ) ) {
 			return;
 		}
@@ -83,6 +95,30 @@ class DeltaMove_Upgrade {
 	}
 
 	/**
+	 * Before 1.0.2 the folder in uploads was called deltamove-backups; it is
+	 * now named after the plugin's slug. Renamed whole when possible, so
+	 * backups, connections, the undo point and unfinished jobs all carry
+	 * over; otherwise moved file by file.
+	 */
+	private static function from_uploads_folder() {
+		$source = DeltaMove_Storage::legacy_dir();
+		$target = DeltaMove_Storage::dir();
+		if ( $source === $target || ! is_dir( $source ) ) {
+			return;
+		}
+		if ( ! file_exists( $target ) && wp_mkdir_p( dirname( $target ) ) && @rename( $source, $target ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Falls back to moving file by file.
+			return;
+		}
+		// Both folders exist. Keep the old undo point when the new folder has
+		// none: it belongs to this site's own tables, so it still works.
+		$undo = DeltaMove_Storage::entries( $source, '/^undo-/', true );
+		if ( $undo && ! DeltaMove_Storage::entries( $target, '/^undo-/', true ) && wp_mkdir_p( $target ) ) {
+			@rename( $undo[0], $target . '/' . basename( $undo[0] ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- If it can't be moved, it is removed with the rest below.
+		}
+		self::move_folder( $source, $target );
+	}
+
+	/**
 	 * MoveKit's backup folders that still exist.
 	 *
 	 * @return string[]
@@ -124,7 +160,12 @@ class DeltaMove_Upgrade {
 			if ( preg_match( '/^(.+)\.' . self::LEGACY . '$/', $name, $m ) ) {
 				$name = $m[1] . $ext;
 			}
-			$keep = in_array( $name, array( 'connection.php', 'remotes.php' ), true ) || preg_match( '/^(connection|remotes)-[a-f0-9]{32}\.json$/', $name ) || substr( $name, -strlen( $ext ) ) === $ext;
+			$keep = in_array( $name, array( 'connection.php', 'remotes.php' ), true ) || preg_match( '/^(connection|remotes)-[a-f0-9]{32}\.json$/', $name ) || substr( $name, -strlen( $ext ) ) === $ext
+				|| ( 0 === strpos( $name, 'unrestored-' ) && is_dir( $path ) );
+			// Connection files have random names: never add a second one of a kind.
+			if ( $keep && preg_match( '/^(connection|remotes)[-.]/', $name, $kind ) && DeltaMove_Storage::entries( $target, '/^' . preg_quote( $kind[1], '/' ) . '(-[a-f0-9]{32}\.json|\.php)$/' ) ) {
+				$keep = false;
+			}
 			if ( $keep && $path !== $target . '/' . $name && ! file_exists( $target . '/' . $name ) ) {
 				@rename( $path, $target . '/' . $name ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A file that can't be moved stays where it was.
 			}
