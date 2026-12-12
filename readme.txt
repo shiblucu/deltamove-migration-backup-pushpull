@@ -2,9 +2,9 @@
 Contributors: shiblucu
 Tags: migration, backup, restore, clone, move
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -213,6 +213,12 @@ DeltaMove verifies the certificates of live sites. For local addresses (.local, 
 
 == Changelog ==
 
+= 1.0.2 =
+* Connection keys are now stored as JSON data files with random names in the protected backups folder. Existing connections are carried over automatically.
+* A restore or undo never writes through a symbolic link that leads outside the site's folders.
+* Undo never deletes an original file it could not put back: it is kept in an "unrestored-" folder in the backups folder.
+* Local files are read through WordPress's file system class.
+
 = 1.0.1 =
 * Backups are now kept in the uploads folder (wp-content/uploads/deltamove-backups). Backups made with 1.0.0 are moved there automatically.
 * Database work now goes through WordPress's database layer.
@@ -225,6 +231,9 @@ DeltaMove verifies the certificates of live sites. For local addresses (.local, 
 * Earlier test versions were called MoveKit. DeltaMove takes over their settings, backups and connections automatically.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Safer restore and undo, and connection keys stored as data files. Existing connections keep working.
 
 = 1.0.1 =
 Backups move to the uploads folder, and sites on SQLite get a clear message.

@@ -74,7 +74,7 @@ class DeltaMove_Export_Job extends DeltaMove_Job {
 		if ( ! isset( $this->state['scan'] ) ) {
 			$this->state['scan'] = DeltaMove_File_Scanner::start( $parts, isset( $this->state['exclude'] ) ? $this->state['exclude'] : array() );
 		}
-		$known = is_file( $this->dir() . '/known.bin' ) ? (string) file_get_contents( $this->dir() . '/known.bin' ) : '';
+		$known = is_file( $this->dir() . '/known.bin' ) ? (string) DeltaMove_Storage::read_file( $this->dir() . '/known.bin' ) : '';
 		$done  = DeltaMove_File_Scanner::step( $this->state['scan'], $this->dir() . '/files.txt', $known, $deadline );
 		unset( $known );
 		if ( ! $done ) {

@@ -1149,7 +1149,7 @@
 				if ( r.failed ) {
 					html +=
 						'<p>' +
-						esc( sprintf( /* translators: %d: number of files. */ _n( '%d file could not be put back. Check the folder permissions in wp-content.', '%d files could not be put back. Check the folder permissions in wp-content.', r.failed, 'deltamove-migration-backup-pushpull' ), r.failed ) ) +
+						esc( sprintf( /* translators: %d: number of files. */ _n( '%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an "unrestored-" folder inside the deltamove-backups folder.', '%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an "unrestored-" folder inside the deltamove-backups folder.', r.failed, 'deltamove-migration-backup-pushpull' ), r.failed ) ) +
 						'</p>';
 				}
 				showResult( r.failed ? 'warning' : 'success', html );

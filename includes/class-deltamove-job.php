@@ -73,7 +73,7 @@ abstract class DeltaMove_Job {
 			throw new DeltaMove_Exception( esc_html__( 'Invalid job.', 'deltamove-migration-backup-pushpull' ) );
 		}
 		$file = DeltaMove_Storage::jobs_dir() . '/' . $id . '/state.json';
-		$raw  = is_file( $file ) ? file_get_contents( $file ) : false;
+		$raw  = is_file( $file ) ? DeltaMove_Storage::read_file( $file ) : false;
 		$data = $raw ? json_decode( $raw, true ) : null;
 		if ( ! is_array( $data ) || empty( $data['class'] ) || ! is_string( $data['class'] ) || ! is_subclass_of( $data['class'], __CLASS__ ) ) {
 			throw new DeltaMove_Exception( esc_html__( 'This job no longer exists.', 'deltamove-migration-backup-pushpull' ) );
@@ -287,7 +287,7 @@ abstract class DeltaMove_Job {
 		$fresh = time() - 15 * MINUTE_IN_SECONDS;
 		foreach ( DeltaMove_Storage::entries( DeltaMove_Storage::jobs_dir(), null, true ) as $dir ) {
 			$file = $dir . '/state.json';
-			$data = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+			$data = is_file( $file ) ? json_decode( (string) DeltaMove_Storage::read_file( $file ), true ) : null;
 			if ( ! is_array( $data ) || ! isset( $data['status'] ) ) {
 				continue;
 			}
@@ -368,8 +368,13 @@ abstract class DeltaMove_Job {
 		$this->state['status']  = 'error';
 		$this->state['message'] = $e instanceof DeltaMove_Exception
 			? $e->text()
-			/* translators: 1: error message, 2: file name, 3: line number. */
-			: sprintf( __( 'Unexpected error: %1$s (%2$s:%3$d)', 'deltamove-migration-backup-pushpull' ), $e->getMessage(), basename( $e->getFile() ), $e->getLine() );
+			: sprintf(
+				/* translators: 1: error message, 2: file name, 3: line number. */
+				__( 'Unexpected error: %1$s (%2$s:%3$d)', 'deltamove-migration-backup-pushpull' ),
+				$e->getMessage(),
+				basename( $e->getFile() ),
+				$e->getLine()
+			);
 		$this->on_fail();
 	}
 

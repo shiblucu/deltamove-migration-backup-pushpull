@@ -169,6 +169,27 @@ class DeltaMove_Storage {
 	}
 
 	/**
+	 * Read a whole local file (job state, small data files) through
+	 * WordPress's direct file system class. Never used for URLs: remote
+	 * content goes through the WordPress HTTP API.
+	 *
+	 * @param string $path Local file.
+	 * @return string|false Contents, or false when it can't be read.
+	 */
+	public static function read_file( $path ) {
+		static $fs = null;
+		if ( ! is_string( $path ) || '' === $path || ! is_file( $path ) || ! is_readable( $path ) ) {
+			return false;
+		}
+		if ( null === $fs ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+			$fs = new WP_Filesystem_Direct( null );
+		}
+		return $fs->get_contents( $path );
+	}
+
+	/**
 	 * Whether a PHP function can be called. Hosts disable some of them, and
 	 * calling a disabled function is a fatal error since PHP 8.
 	 *

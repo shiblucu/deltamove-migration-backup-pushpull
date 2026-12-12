@@ -62,7 +62,7 @@ class DeltaMove_File_Scanner {
 			);
 			// WP Engine's loader has a generic name, so check that it is theirs.
 			$loader = $mu_dir . '/mu-plugin.php';
-			if ( is_readable( $loader ) && false !== strpos( (string) file_get_contents( $loader, false, null, 0, 8192 ), 'wpengine' ) ) {
+			if ( is_readable( $loader ) && false !== strpos( (string) DeltaMove_Storage::read_file( $loader ), 'wpengine' ) ) {
 				$host_mu[] = 'mu-plugin.php';
 			}
 			foreach ( $host_mu as $name ) {

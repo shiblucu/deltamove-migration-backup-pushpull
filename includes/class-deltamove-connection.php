@@ -2,10 +2,10 @@
 /**
  * Connection keys for push and pull between sites.
  *
- * Secrets live in PHP files in the backups folder, not in the database:
- * a restore replaces the database, and the connection has to survive it on
- * both sides. The files start with an exit statement, so they print nothing
- * even if a web server serves the folder.
+ * Secrets live in JSON data files in the protected backups folder, not in
+ * the database: a restore replaces the database, and the connection has to
+ * survive it on both sides. Each file has a random, unguessable name, and
+ * the folder denies direct web access (.htaccess, web.config, index.php).
  *
  * Backups are read and written with plain PHP file functions.
  * phpcs:disable WordPress.WP.AlternativeFunctions
@@ -24,7 +24,6 @@ class DeltaMove_Connection {
 
 	/** Prefix of keys shown before the plugin was renamed (MoveKit 0.x). */
 	const LEGACY_KEY_PREFIX = 'movekit1:';
-	const GUARD             = "<?php exit; ?>\n";
 
 	/**
 	 * This site's secret, created on first use.
@@ -415,25 +414,48 @@ class DeltaMove_Connection {
 	/* ------------------------------------------------------------ files */
 
 	/**
-	 * Path of a private data file.
+	 * Path of a private data file, if it exists: "<name>-<32 random hex>.json".
+	 * The random part is chosen when the file is first written and found
+	 * again by listing the folder, so the name can't be guessed.
 	 *
 	 * @param string $name Base name.
+	 * @return string|null
 	 */
 	private static function path( $name ) {
-		return DeltaMove_Storage::dir() . '/' . $name . '.php';
+		$found = DeltaMove_Storage::entries( DeltaMove_Storage::dir(), '/^' . preg_quote( $name, '/' ) . '-[a-f0-9]{32}\.json$/' );
+		return $found ? $found[0] : null;
 	}
 
 	/**
-	 * Read a private data file.
+	 * Read a private data file. Moves a file from versions before 1.0.2
+	 * ("<name>.php" with an exit line) to the current format.
 	 *
 	 * @param string $name Base name.
 	 * @return array
 	 */
 	private static function read( $name ) {
 		$file = self::path( $name );
-		$raw  = is_file( $file ) ? file_get_contents( $file ) : '';
-		$data = json_decode( (string) substr( (string) $raw, strlen( self::GUARD ) ), true );
-		return is_array( $data ) ? $data : array();
+		if ( null !== $file ) {
+			$data = json_decode( (string) DeltaMove_Storage::read_file( $file ), true );
+			return is_array( $data ) ? $data : array();
+		}
+		$legacy = DeltaMove_Storage::dir() . '/' . $name . '.php';
+		if ( ! is_file( $legacy ) ) {
+			return array();
+		}
+		// The JSON is on the line after the old file's one-line header.
+		$raw  = (string) DeltaMove_Storage::read_file( $legacy );
+		$eol  = strpos( $raw, "\n" );
+		$data = json_decode( false === $eol ? '' : substr( $raw, $eol + 1 ), true );
+		$data = is_array( $data ) ? $data : array();
+		try {
+			self::write( $name, $data );
+			wp_delete_file( $legacy );
+		} catch ( DeltaMove_Exception $e ) {
+			// Keep using the old file until the folder is writable.
+			unset( $e );
+		}
+		return $data;
 	}
 
 	/**
@@ -446,9 +468,11 @@ class DeltaMove_Connection {
 	private static function write( $name, array $data ) {
 		DeltaMove_Storage::ensure();
 		$file = self::path( $name );
-		// A .php name, so the guard line keeps it from being shown if it is left behind.
-		$tmp = substr( $file, 0, -4 ) . '-' . bin2hex( random_bytes( 6 ) ) . '.tmp.php';
-		if ( false === @file_put_contents( $tmp, self::GUARD . wp_json_encode( $data ) ) || ! @rename( $tmp, $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Reported below.
+		if ( null === $file ) {
+			$file = DeltaMove_Storage::dir() . '/' . $name . '-' . bin2hex( random_bytes( 16 ) ) . '.json';
+		}
+		$tmp = $file . '.' . bin2hex( random_bytes( 6 ) ) . '.tmp';
+		if ( false === @file_put_contents( $tmp, wp_json_encode( $data ) ) || ! @rename( $tmp, $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Reported below.
 			$error = error_get_last();
 			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A leftover temporary file is harmless.
 			throw new DeltaMove_Exception(

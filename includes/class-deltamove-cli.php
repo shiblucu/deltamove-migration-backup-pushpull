@@ -102,7 +102,7 @@ class DeltaMove_CLI {
 			WP_CLI::error( $e->text() );
 		}
 		if ( $result['failed'] ) {
-			WP_CLI::warning( $result['failed'] . ' files could not be put back.' );
+			WP_CLI::warning( $result['failed'] . ' file(s) could not be put back. The originals are kept in an "unrestored-" folder inside ' . DeltaMove_Storage::dir() . '.' );
 		}
 		WP_CLI::success( sprintf( 'Restore undone: %d tables and %d files put back.', $result['tables'], $result['files'] ) );
 	}

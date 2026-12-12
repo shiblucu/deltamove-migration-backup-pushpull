@@ -585,7 +585,7 @@ class DeltaMove_REST {
 				// The browser compressed this piece (see admin.js). At most
 				// one piece comes out: a crafted one can't inflate without limit.
 				wp_raise_memory_limit( 'admin' );
-				$data = function_exists( 'gzinflate' ) && filesize( $src ) <= 2 * DeltaMove_Remote_API::MAX_CHUNK ? @gzinflate( (string) file_get_contents( $src ), DeltaMove_Remote_API::MAX_CHUNK ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local temporary file; the result is checked below.
+				$data = function_exists( 'gzinflate' ) && filesize( $src ) <= 2 * DeltaMove_Remote_API::MAX_CHUNK ? @gzinflate( (string) DeltaMove_Storage::read_file( $src ), DeltaMove_Remote_API::MAX_CHUNK ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A local temporary file; the result is checked below.
 				if ( false === $data || strlen( $data ) > DeltaMove_Remote_API::MAX_CHUNK ) {
 					return self::error( __( 'A piece of the upload arrived damaged. Please try again.', 'deltamove-migration-backup-pushpull' ) );
 				}

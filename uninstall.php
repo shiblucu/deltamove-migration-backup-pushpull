@@ -44,6 +44,9 @@ DeltaMove_Storage::rrmdir( DeltaMove_Storage::jobs_dir() );
 foreach ( array( 'connection', 'remotes', 'nonces' ) as $deltamove_file ) {
 	wp_delete_file( DeltaMove_Storage::dir() . '/' . $deltamove_file . '.php' );
 }
+foreach ( DeltaMove_Storage::entries( DeltaMove_Storage::dir(), '/^(connection|remotes)-[a-f0-9]{32}\.json(\.[a-f0-9]{12}\.tmp)?$/' ) as $deltamove_data ) {
+	wp_delete_file( $deltamove_data );
+}
 foreach ( DeltaMove_Storage::entries( DeltaMove_Storage::dir(), '/\.part$/' ) as $deltamove_part ) {
 	wp_delete_file( $deltamove_part );
 }

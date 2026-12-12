@@ -124,7 +124,7 @@ class DeltaMove_Upgrade {
 			if ( preg_match( '/^(.+)\.' . self::LEGACY . '$/', $name, $m ) ) {
 				$name = $m[1] . $ext;
 			}
-			$keep = in_array( $name, array( 'connection.php', 'remotes.php' ), true ) || substr( $name, -strlen( $ext ) ) === $ext;
+			$keep = in_array( $name, array( 'connection.php', 'remotes.php' ), true ) || preg_match( '/^(connection|remotes)-[a-f0-9]{32}\.json$/', $name ) || substr( $name, -strlen( $ext ) ) === $ext;
 			if ( $keep && $path !== $target . '/' . $name && ! file_exists( $target . '/' . $name ) ) {
 				@rename( $path, $target . '/' . $name ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A file that can't be moved stays where it was.
 			}

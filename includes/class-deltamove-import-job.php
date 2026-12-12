@@ -754,9 +754,10 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 		if ( ! is_file( $list ) ) {
 			return;
 		}
-		$stage = $this->stage_dir();
-		$root  = $this->state['target']['content_dir'];
-		$fh    = fopen( $list, 'rb' );
+		$stage   = $this->stage_dir();
+		$root    = $this->state['target']['content_dir'];
+		$allowed = self::allowed_roots( $root );
+		$fh      = fopen( $list, 'rb' );
 		try {
 			while ( true ) {
 				$line = fgets( $fh );
@@ -768,7 +769,17 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 					continue;
 				}
 				list( $type, $rel ) = $parts;
-				$path               = $root . '/' . $rel;
+				$rel                = self::safe_path( $rel );
+				if ( null === $rel ) {
+					continue;
+				}
+				$path = $root . '/' . $rel;
+				// A folder on the way may be a symbolic link. Follow it and
+				// refuse anything that would land outside the site's folders.
+				if ( ! self::resolves_inside( $path, $allowed ) ) {
+					$this->log( sprintf( /* translators: %s: file path. */ __( 'Skipped %s: it leads outside wp-content through a symbolic link.', 'deltamove-migration-backup-pushpull' ), $rel ) );
+					continue;
+				}
 				if ( 'D' === $type ) {
 					if ( ! is_dir( $path ) ) {
 						DeltaMove_Undo::note( 'M', $rel );
@@ -818,6 +829,59 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 	}
 
 	/**
+	 * Real paths (symbolic links followed) of the folders a restore may write
+	 * into: wp-content and the plugin, must-use plugin, theme and uploads
+	 * folders WordPress is set up to use, which some hosts keep elsewhere.
+	 *
+	 * @param string $root wp-content.
+	 * @return string[] Without trailing slashes.
+	 */
+	public static function allowed_roots( $root ) {
+		$uploads = wp_upload_dir( null, false );
+		$dirs    = array( $root, DeltaMove_Storage::plugins_dir(), DeltaMove_Storage::mu_plugins_dir(), get_theme_root(), (string) $uploads['basedir'] );
+		$out     = array();
+		foreach ( $dirs as $dir ) {
+			$real = '' !== (string) $dir ? realpath( $dir ) : false;
+			if ( false !== $real ) {
+				$out[] = untrailingslashit( wp_normalize_path( $real ) );
+			}
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
+	 * Whether a destination stays inside the allowed folders once every
+	 * symbolic link in the folders above it is followed. The last part is
+	 * not followed: a link there is moved aside, not written through.
+	 *
+	 * @param string   $path    Destination.
+	 * @param string[] $allowed From allowed_roots().
+	 * @return bool
+	 */
+	public static function resolves_inside( $path, array $allowed ) {
+		$dir = dirname( $path );
+		// Find the deepest folder that already exists; the rest will be created inside it.
+		while ( ! file_exists( $dir ) ) {
+			$up = dirname( $dir );
+			if ( $up === $dir ) {
+				return false;
+			}
+			$dir = $up;
+		}
+		$real = realpath( $dir );
+		if ( false === $real || ! is_dir( $real ) ) {
+			return false;
+		}
+		$real = untrailingslashit( wp_normalize_path( $real ) );
+		foreach ( $allowed as $root ) {
+			if ( $real === $root || 0 === strpos( $real . '/', $root . '/' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Whether two files have the same contents.
 	 *
 	 * @param string $a File.
@@ -844,7 +908,7 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 		DeltaMove_Undo::discard();
 		if ( $failed ) {
 			/* translators: %d: number of files. */
-			$this->log( sprintf( _n( '%d replaced file could not be put back. It is in the deltamove-backups folder.', '%d replaced files could not be put back. They are in the deltamove-backups folder.', $failed, 'deltamove-migration-backup-pushpull' ), $failed ) );
+			$this->log( sprintf( _n( '%d replaced file could not be put back. The original is kept in an "unrestored-" folder inside the deltamove-backups folder.', '%d replaced files could not be put back. The originals are kept in an "unrestored-" folder inside the deltamove-backups folder.', $failed, 'deltamove-migration-backup-pushpull' ), $failed ) );
 		}
 	}
 
