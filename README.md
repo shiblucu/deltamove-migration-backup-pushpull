@@ -1,5 +1,12 @@
 # DeltaMove – Migration, Backup & Push/Pull
 
+[![WordPress.org version](https://img.shields.io/wordpress/plugin/v/deltamove-migration-backup-pushpull?label=WordPress.org)](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/deltamove-migration-backup-pushpull)](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/)
+[![Rating](https://img.shields.io/wordpress/plugin/rating/deltamove-migration-backup-pushpull)](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/#reviews)
+[![Tested up to](https://img.shields.io/wordpress/plugin/tested/deltamove-migration-backup-pushpull)](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/)
+[![PHP](https://img.shields.io/wordpress/plugin/required-php/deltamove-migration-backup-pushpull)](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/)
+[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
+
 Move or back up a whole WordPress site between LocalWP, Docker, MAMP or XAMPP and a live host, or between two live sites. Push, pull, or use one backup file. No size limit and nothing to buy.
 
 - **Backup and restore:** the database and all of `wp-content` in one checksummed `.deltamove` file.
@@ -15,7 +22,15 @@ Requires WordPress 5.6+, PHP 7.4+ and a MySQL or MariaDB database. Single-site i
 
 ## Install
 
-Download the latest zip from [Releases](../../releases) (or run `bin/build-zip.sh`), then in WordPress go to **Plugins → Add New → Upload Plugin**.
+In WordPress, go to **Plugins → Add New**, search for **DeltaMove** and click **Install Now**, or get it from the [WordPress.org plugin page](https://wordpress.org/plugins/deltamove-migration-backup-pushpull/).
+
+To install by hand, download the zip from [Releases](../../releases) (or build it with `bin/build-zip.sh`), then go to **Plugins → Add New → Upload Plugin**.
+
+## Support
+
+- **Questions and help:** the [WordPress.org support forum](https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/).
+- **Bug reports and pull requests:** [GitHub Issues](../../issues) and pull requests here. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Reviews:** if DeltaMove saved you time, a [review on WordPress.org](https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/reviews/#new-post) helps others find it.
 
 ## Develop
 
