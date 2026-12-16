@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeltaMove changelog</title>
+<meta name="claude:search" content="Website for DeltaMove, a free WordPress plugin that migrates, backs up and pushes or pulls whole sites between local and live servers. Deep blue hero with an illustration of a laptop and a server swapping only changed files, feature sections, screenshots, docs, FAQ and changelog. A plugin landing page and documentation site.">
+<meta name="description" content="What changed in each DeltaMove release.">
+<link rel="canonical" href="https://shiblucu.github.io/deltamove-migration-backup-pushpull/changelog.html">
+<meta name="theme-color" content="#0c1f3d">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DeltaMove">
+<meta property="og:title" content="DeltaMove changelog"><meta property="og:description" content="What changed in each DeltaMove release.">
+<meta property="og:url" content="https://shiblucu.github.io/deltamove-migration-backup-pushpull/changelog.html"><meta property="og:image" content="https://shiblucu.github.io/deltamove-migration-backup-pushpull/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
+<nav class="links" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="docs.html">Docs</a><a href="changelog.html" aria-current=page>Changelog</a><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull">GitHub</a><a class="btn primary small" href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">Download free</a></nav>
+</div></header>
+<main id="main">
+
+<section class="band pagehead"><div class="wrap"><h1>Changelog</h1><p>Every release, newest first. Update from your Plugins screen or <a style="color:#8fd3ff" href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">WordPress.org</a>.</p></div></section>
+<section class="band"><div class="wrap log" style="max-width:820px">
+<h2 id="v1-0-2">1.0.2<small>Latest</small></h2><p><strong>Safer restores and undo, and connection keys move to protected data files.</strong></p><ul><li>Connection keys are now stored as JSON data files with random names in DeltaMove's protected folder. Keys saved by earlier versions are carried over automatically.</li><li>A restore no longer writes through a folder link that leads outside the WordPress folders.</li><li>If an undo can't put some files back, their old copies are kept so you can try again.</li><li>Local files are read with WordPress's file system API.</li></ul><h2 id="v1-0-1">1.0.1</h2><p><strong>Backups move to the uploads folder, and sites on SQLite get a clear message.</strong></p><ul><li>Backups are now kept in the uploads folder (wp-content/uploads/deltamove-backups). Backups made with 1.0.0 are moved there automatically.</li><li>Database work now goes through WordPress's database layer.</li><li>Sites that use SQLite instead of MySQL or MariaDB get a clear message instead of an error.</li><li>Works with a must-use plugins folder in a custom location.</li></ul><h2 id="v1-0-0">1.0.0</h2><p><strong>First public release.</strong></p><ul><li>First release on WordPress.org.</li><li>Backup, restore, push and pull of whole sites or chosen parts, with changed-file-only transfers, undo for a day, and missing media shown from the live site.</li><li>Earlier test versions were called MoveKit. DeltaMove takes over their settings, backups and connections automatically.</li></ul>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap">
+<div><a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
+<p>Free WordPress migration, backup and push/pull. GPLv2 or later. Version 1.0.2.</p></div>
+<div><h3>Plugin</h3><a href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">WordPress.org page</a><a href="https://downloads.wordpress.org/plugin/deltamove-migration-backup-pushpull.latest-stable.zip">Download zip</a><a href="changelog.html">Changelog</a></div>
+<div><h3>Help</h3><a href="docs.html">Documentation</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/">Support forum</a></div>
+<div><h3>Project</h3><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull">Source on GitHub</a><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull/issues">Report an issue</a><a href="privacy.html">Privacy</a></div>
+<p class="legal">Made by <a style="display:inline" href="https://tawfiq.me">Tawfiqur Rahman</a>. WordPress is a trademark of the WordPress Foundation; DeltaMove is not affiliated with or endorsed by it.</p>
+</div></footer>
+
+</body>
+</html>
