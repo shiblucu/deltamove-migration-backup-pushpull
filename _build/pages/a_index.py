@@ -2,59 +2,68 @@ NAME = "index.html"
 TITLE = "DeltaMove – WordPress migration, backup and push/pull"
 DESC = "Free WordPress plugin to push or pull a whole site between local and live in one click, or move it with one backup file. Only changed files are sent, transfers resume, and every restore can be undone for 24 hours."
 
-HERO_SVG = '''<svg viewBox="0 0 640 440" role="img" aria-label="A local laptop and a live server. Push sends the local site up, pull brings the live site down, and only changed files travel.">
+HERO_SVG = '''<svg id="demo" data-mode="push" viewBox="0 62 640 346" role="img" aria-label="Animation: a local laptop and a live server. Changed files travel along the push or pull arrow while unchanged files are skipped.">
 <defs>
 <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5d9e"/><stop offset="1" stop-color="#143e6e"/></linearGradient>
 <linearGradient id="srv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f2fc"/><stop offset="1" stop-color="#c3d6ec"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#7cd3fb" stop-opacity=".35"/><stop offset="1" stop-color="#7cd3fb" stop-opacity="0"/></radialGradient>
 </defs>
-<!-- shadows -->
-<ellipse cx="140" cy="372" rx="128" ry="14" fill="#04122a" opacity=".45"/>
-<ellipse cx="510" cy="390" rx="100" ry="13" fill="#04122a" opacity=".45"/>
-<!-- laptop -->
-<rect x="38" y="150" width="204" height="138" rx="10" fill="#0a1a33" stroke="#9fc3ea" stroke-opacity=".5" stroke-width="2"/>
-<rect x="48" y="160" width="184" height="118" rx="4" fill="url(#scr)"/>
-<rect x="48" y="160" width="184" height="16" fill="#0e2a4f"/>
-<circle cx="57" cy="168" r="3" fill="#ff7a6b"/><circle cx="67" cy="168" r="3" fill="#fcc63f"/><circle cx="77" cy="168" r="3" fill="#53d99b"/>
-<rect x="88" y="164" width="92" height="8" rx="4" fill="#244d7c"/>
-<text x="134" y="171.5" font-size="7" fill="#cfe6ff" text-anchor="middle" font-family="Inter,sans-serif">mysite.local</text>
-<rect x="60" y="188" width="70" height="8" rx="4" fill="#cfe6ff" opacity=".9"/>
-<rect x="60" y="202" width="150" height="5" rx="2.5" fill="#cfe6ff" opacity=".45"/>
-<rect x="60" y="212" width="130" height="5" rx="2.5" fill="#cfe6ff" opacity=".45"/>
-<rect x="60" y="228" width="72" height="38" rx="4" fill="#7cd3fb" opacity=".55"/>
-<rect x="140" y="228" width="72" height="38" rx="4" fill="#cfe6ff" opacity=".25"/>
-<path d="M18 290h244l-14 22H32z" fill="#b7cbe3"/>
-<path d="M18 290h244l-3 4H21z" fill="#e8f1fb"/>
-<rect x="118" y="292" width="44" height="4" rx="2" fill="#8ba6c6"/>
-<text x="140" y="342" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Inter,sans-serif">Local site</text>
-<text x="140" y="360" font-size="12" fill="#a9c2e2" text-anchor="middle" font-family="Inter,sans-serif">LocalWP · Docker · MAMP · XAMPP</text>
-<!-- server -->
-<g>
-<rect x="430" y="118" width="160" height="230" rx="12" fill="url(#srv)"/>
-<rect x="430" y="118" width="14" height="230" rx="6" fill="#ffffff" opacity=".55"/>
-<g fill="#0f2c52">
-<rect x="446" y="136" width="128" height="52" rx="6"/><rect x="446" y="200" width="128" height="52" rx="6"/><rect x="446" y="264" width="128" height="52" rx="6"/>
+<ellipse cx="320" cy="225" rx="300" ry="170" fill="url(#glow)"/>
+<ellipse cx="140" cy="352" rx="128" ry="14" fill="#04122a" opacity=".45"/>
+<ellipse cx="510" cy="370" rx="100" ry="13" fill="#04122a" opacity=".45"/>
+<g class="lap">
+<rect x="38" y="130" width="204" height="138" rx="10" fill="#0a1a33" stroke="#9fc3ea" stroke-opacity=".5" stroke-width="2"/>
+<rect x="48" y="140" width="184" height="118" rx="4" fill="url(#scr)"/>
+<rect x="48" y="140" width="184" height="16" fill="#0e2a4f"/>
+<circle cx="57" cy="148" r="3" fill="#ff7a6b"/><circle cx="67" cy="148" r="3" fill="#fcc63f"/><circle cx="77" cy="148" r="3" fill="#53d99b"/>
+<rect x="88" y="144" width="92" height="8" rx="4" fill="#244d7c"/>
+<text x="134" y="151.5" font-size="7" fill="#cfe6ff" text-anchor="middle" font-family="Inter,sans-serif">mysite.local</text>
+<text x="60" y="176" font-size="11" font-weight="800" fill="#ffffff" font-family="Inter,sans-serif">Delta<tspan fill="#7cd3fb">Move</tspan></text>
+<rect x="60" y="186" width="150" height="5" rx="2.5" fill="#cfe6ff" opacity=".45"/>
+<rect x="60" y="196" width="120" height="5" rx="2.5" fill="#cfe6ff" opacity=".45"/>
+<rect x="60" y="212" width="74" height="18" rx="4" class="btnA"/>
+<text x="97" y="224.5" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif" class="btnT">Push</text>
+<rect x="140" y="212" width="74" height="18" rx="4" fill="none" stroke="#cfe6ff" stroke-opacity=".5"/>
+<text x="177" y="224.5" font-size="8.5" font-weight="600" fill="#cfe6ff" text-anchor="middle" font-family="Inter,sans-serif">Restore</text>
+<rect x="60" y="240" width="154" height="6" rx="3" fill="#0e2a4f"/>
+<rect id="scrbar" x="60" y="240" width="0" height="6" rx="3" class="barA"/>
+<path d="M18 270h244l-14 22H32z" fill="#b7cbe3"/>
+<path d="M18 270h244l-3 4H21z" fill="#e8f1fb"/>
+<rect x="118" y="272" width="44" height="4" rx="2" fill="#8ba6c6"/>
+<text x="140" y="322" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Inter,sans-serif">Local site</text>
+<text x="140" y="340" font-size="12" fill="#a9c2e2" text-anchor="middle" font-family="Inter,sans-serif">LocalWP · Docker · MAMP · XAMPP</text>
 </g>
-<g fill="#53d99b"><circle cx="460" cy="162" r="4"/><circle cx="460" cy="226" r="4"/><circle cx="460" cy="290" r="4"/></g>
-<g fill="#3c679a"><rect x="474" y="158" width="84" height="7" rx="3.5"/><rect x="474" y="222" width="84" height="7" rx="3.5"/><rect x="474" y="286" width="84" height="7" rx="3.5"/></g>
-<rect x="436" y="348" width="148" height="10" rx="3" fill="#8aa6c8"/>
+<g class="srv">
+<rect x="430" y="98" width="160" height="230" rx="12" fill="url(#srv)"/>
+<rect x="430" y="98" width="14" height="230" rx="6" fill="#ffffff" opacity=".55"/>
+<g fill="#0f2c52"><rect x="446" y="116" width="128" height="52" rx="6"/><rect x="446" y="180" width="128" height="52" rx="6"/><rect x="446" y="244" width="128" height="52" rx="6"/></g>
+<g class="leds"><circle cx="460" cy="142" r="4"/><circle cx="460" cy="206" r="4"/><circle cx="460" cy="270" r="4"/></g>
+<g fill="#3c679a"><rect x="474" y="138" width="84" height="7" rx="3.5"/><rect x="474" y="202" width="84" height="7" rx="3.5"/><rect x="474" y="266" width="84" height="7" rx="3.5"/></g>
+<rect x="436" y="328" width="148" height="10" rx="3" fill="#8aa6c8"/>
+<text x="510" y="368" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Inter,sans-serif" dy="28">Live site</text>
+<text x="510" y="80" font-size="12" fill="#a9c2e2" text-anchor="middle" font-family="Inter,sans-serif">https://example.com</text>
 </g>
-<text x="510" y="388" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Inter,sans-serif" dy="28">Live site</text>
-<text x="510" y="96" font-size="12" fill="#a9c2e2" text-anchor="middle" font-family="Inter,sans-serif">https://example.com</text>
-<!-- push arrow -->
-<path class="flow" d="M262 176 C 320 120, 370 120, 420 160" fill="none" stroke="#fcc63f" stroke-width="5" stroke-linecap="round"/>
-<path d="M408 146 l16 16 -22 4" fill="none" stroke="#fcc63f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="340" y="118" font-size="15" font-weight="800" fill="#fcc63f" text-anchor="middle" font-family="Inter,sans-serif">Push</text>
-<!-- pull arrow -->
-<path class="flow" d="M420 300 C 370 340, 320 340, 262 296" fill="none" stroke="#53d99b" stroke-width="5" stroke-linecap="round"/>
-<path d="M276 314 l-16 -16 22 -4" fill="none" stroke="#53d99b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="340" y="362" font-size="15" font-weight="800" fill="#53d99b" text-anchor="middle" font-family="Inter,sans-serif">Pull</text>
-<!-- file chips -->
-<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5">
-<rect x="282" y="182" width="118" height="24" rx="6" fill="#fcc63f"/><text x="292" y="198" fill="#3b2a00">style.css  changed</text>
-<rect x="282" y="212" width="118" height="24" rx="6" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/><text x="292" y="228" fill="#a9c2e2">photo.jpg  same</text>
-<rect x="282" y="242" width="118" height="24" rx="6" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/><text x="292" y="258" fill="#a9c2e2">plugin.php same</text>
+<g id="aPush" class="arc">
+<path id="pPush" d="M262 160 C 320 92, 372 92, 424 140" fill="none" stroke="#fcc63f" stroke-width="5" stroke-linecap="round"/>
+<path d="M410 128 l16 14 -21 6" fill="none" stroke="#fcc63f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="88" font-size="15" font-weight="800" fill="#fcc63f" text-anchor="middle" font-family="Inter,sans-serif">Push</text>
 </g>
-<text x="341" y="282" font-size="11" fill="#cfe0f5" text-anchor="middle" font-family="Inter,sans-serif">Only what changed is sent</text>
+<g id="aPull" class="arc">
+<path id="pPull" d="M424 292 C 372 340, 320 340, 262 282" fill="none" stroke="#53d99b" stroke-width="5" stroke-linecap="round"/>
+<path d="M275 300 l-15 -16 21 -5" fill="none" stroke="#53d99b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="358" font-size="15" font-weight="800" fill="#53d99b" text-anchor="middle" font-family="Inter,sans-serif">Pull</text>
+</g>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10">
+<g class="skip"><rect x="284" y="184" width="116" height="22" rx="6"/><text x="294" y="199">photo.jpg</text><text x="392" y="199" text-anchor="end" class="sk">skip</text></g>
+<g class="skip"><rect x="284" y="212" width="116" height="22" rx="6"/><text x="294" y="227">plugin.php</text><text x="392" y="227" text-anchor="end" class="sk">skip</text></g>
+<g class="skip"><rect x="284" y="240" width="116" height="22" rx="6"/><text x="294" y="255">uploads/2025</text><text x="392" y="255" text-anchor="end" class="sk">skip</text></g>
+</g>
+<text x="342" y="176" font-size="10.5" fill="#cfe0f5" text-anchor="middle" font-family="Inter,sans-serif">Same on both sites</text>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700">
+<g class="pk" opacity="0"><rect width="72" height="22" rx="6"/><text x="36" y="15" text-anchor="middle">style.css</text></g>
+<g class="pk" opacity="0"><rect width="72" height="22" rx="6"/><text x="36" y="15" text-anchor="middle">footer.php</text></g>
+<g class="pk db" opacity="0"><rect width="72" height="22" rx="6"/><text x="36" y="15" text-anchor="middle">database</text></g>
+</g>
 </svg>'''
 
 def icon(path, color="currentColor"):
@@ -95,19 +104,24 @@ HEAD = f'''<script type="application/ld+json">{{"@context":"https://schema.org",
 
 BODY = f'''
 <section class="hero band"><div class="wrap">
-<div>
+<div class="hcopy">
+<p class="pill">New: version {VERSION} is live on WordPress.org</p>
 <h1>Move WordPress sites between local and live in one click</h1>
 <p class="lead">DeltaMove pushes or pulls a whole site, database and wp-content, between your local setup and a live server. Only changed files are sent, a dropped connection pauses instead of breaking, and any restore can be undone for a day.</p>
-<div class="cta"><a class="btn primary" href="{WPORG}">Get it on WordPress.org</a><a class="btn ghost" href="#how">See how it works</a></div>
+<div class="cta"><a class="btn primary" href="{WPORG}">Get it on WordPress.org <span aria-hidden="true">→</span></a><a class="btn ghost" href="#how">See how it works</a></div>
 <ul class="facts"><li>Free, no paid version</li><li>No size limit</li><li>Open source, GPL</li></ul>
 </div>
+<div class="hdemo">
+<div class="seg" role="group" aria-label="Show direction"><button type="button" data-mode="push" aria-pressed="true">Push to live</button><button type="button" data-mode="pull" aria-pressed="false">Pull to local</button></div>
 {HERO_SVG}
+<p class="stat"><span id="stat">Pushing 3 changed files, skipping the rest</span><span class="sm">Animation</span></p>
+</div>
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
 <h2>Everything a site move needs, nothing to buy</h2>
 <p class="lead">A complete migration and backup plugin for local development with LocalWP, Docker, MAMP, XAMPP or WAMP, and for copying one live site over another.</p>
-<div class="grid3">{"".join(f'<div class="feat">{icon(p)}<h3>{t}</h3><p>{d}</p></div>' for t,d,p in FEATS)}</div>
+<div class="grid3" data-r>{"".join(f'<div class="feat">{icon(p)}<h3>{t}</h3><p>{d}</p></div>' for t,d,p in FEATS)}</div>
 </div></section>
 
 <section class="band alt" id="delta"><div class="wrap grid2">
@@ -115,13 +129,13 @@ BODY = f'''
 <h2>Send only what changed</h2>
 <p class="lead">Before a push or pull, the receiving site sends a short fingerprint of each file it has, made from its path, size and modification date. Matching files are left out.</p>
 <p>DeltaMove keeps the original modification date on every file it copies, so a file only counts as changed when it was really edited. Files that exist only on the receiving site are left alone. The database is always sent in full, and you can untick "Send only files that changed" to send everything.</p>
-<div class="bars" aria-label="Illustration, not a measurement">
+<div class="bars" data-r aria-label="Illustration, not a measurement">
 <div class="bar"><span>First push: every file</span><i><b style="width:100%"></b></i></div>
 <div class="bar"><span>Next push after editing a theme: only the edited files, plus the database</span><i><b style="width:12%;background:var(--push)"></b></i></div>
 </div>
 <p style="font-size:14px;color:var(--mute);margin-top:10px">Illustration. The saving depends on how much changed.</p>
 </div>
-<ul class="files" aria-label="Example of files on a push">
+<ul class="files" data-r aria-label="Example of files on a push">
 <li><span class="p">File</span><span>On push</span></li>
 <li><span class="p">themes/mytheme/style.css</span><span class="s send">Sent, edited</span></li>
 <li><span class="p">themes/mytheme/footer.php</span><span class="s send">Sent, edited</span></li>
@@ -135,7 +149,7 @@ BODY = f'''
 <section class="band" id="how"><div class="wrap">
 <h2>Push and pull in four steps</h2>
 <p class="lead">Connect once, then copy in either direction whenever you like. Two live sites can push to and pull from each other the same way, for example to copy staging over production.</p>
-<ol class="steps">
+<ol class="steps" data-r>
 <li><h3>Install on both sites</h3><p>Add DeltaMove to your local site and your live site from Plugins, Add New.</p></li>
 <li><h3>Copy the live key</h3><p>On the live site, open DeltaMove and copy the key under This site's connection key.</p></li>
 <li><h3>Connect from local</h3><p>On the local site, paste it under Connect a site. The key never travels; every request is signed with it.</p></li>
@@ -144,7 +158,7 @@ BODY = f'''
 <div class="gal" id="gal" tabindex="0" aria-label="Screenshots">
 {"".join(f'<figure><img src="assets/img/{f}.webp" width="1280" height="860" loading="lazy" alt="DeltaMove admin screen: {c}"><figcaption>{c}</figcaption></figure>' for f,c in GAL)}
 </div>
-<div class="galnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+<div class="galnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><span id="galn" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="Next screenshot">›</button></div>
 </div></section>
 
 <section class="band alt" id="reliable"><div class="wrap grid2" style="align-items:start">
@@ -152,7 +166,7 @@ BODY = f'''
 <h2>Your live site keeps running until the very end</h2>
 <p class="lead">The new database is built in temporary tables and new files wait in a holding folder. Both are switched in together, and if putting files in place fails, the old ones go back.</p>
 </div>
-<ul class="checks">
+<ul class="checks" data-r>
 <li>Free disk space and the PHP and WordPress versions of both sites are checked before anything changes.</li>
 <li>Old addresses and server paths are replaced everywhere, including serialized and JSON data, without breaking it. <code>example.com</code> never changes <code>example.com.au</code>.</li>
 <li>Elementor, Divi and Beaver Builder CSS and page caches such as WP Rocket, LiteSpeed and W3 Total Cache are cleared after a restore.</li>
@@ -166,7 +180,7 @@ BODY = f'''
 <section class="band" id="tested"><div class="wrap">
 <h2>Tested with the plugins and hosts you use</h2>
 <p class="lead">Each was moved with a backup and restore, a push and a pull between two sites at different addresses, then an undo, and checked on the receiving site.</p>
-<ul class="chips">{"".join(f'<li>{n}{f"<small>{v}</small>" if v else ""}</li>' for n,v in TESTED)}</ul>
+<ul class="chips" data-r>{"".join(f'<li>{n}{f"<small>{v}</small>" if v else ""}</li>' for n,v in TESTED)}</ul>
 <p style="margin-top:24px;color:var(--mute)">WordPress 7.1 on PHP 8.3 with MariaDB 10.11, plus WP Engine and Hostinger Cloud hosting. Requires WordPress 5.6+, PHP 7.4+ and MySQL or MariaDB.</p>
 </div></section>
 
@@ -196,5 +210,5 @@ BODY = f'''
 <div class="cta"><a class="btn primary" href="{WPORG}">Get DeltaMove free</a><a class="btn ghost" href="{GITHUB}">View the source</a></div>
 </div></section>
 
-<script>{{const g=document.getElementById('gal');const step=d=>{{const f=g.querySelector('figure');g.scrollBy({{left:d*(f.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}})}};document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));g.addEventListener('keydown',e=>{{if(e.key==='ArrowRight'){{e.preventDefault();step(1)}}if(e.key==='ArrowLeft'){{e.preventDefault();step(-1)}}}})}}</script>
+
 '''

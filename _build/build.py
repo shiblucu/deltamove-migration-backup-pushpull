@@ -18,7 +18,8 @@ def header(cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
-<nav class="links" aria-label="Main">{links}<a class="btn primary small" href="{WPORG}">Download free</a></nav>
+<button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="links" id="nav" aria-label="Main">{links}<a class="btn primary small" href="{WPORG}">Download free</a></nav>
 </div></header>'''
 
 FOOTER = f'''<footer class="band"><div class="wrap">
@@ -60,7 +61,7 @@ def page(name, title, desc, body, cur="", extra_head=""):
 {body}
 </main>
 {FOOTER}
-{COPY_JS if 'class="cmd"' in body else ''}
+<script src="assets/site.js"></script>
 </body>
 </html>
 '''
