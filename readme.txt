@@ -14,6 +14,8 @@ Push or pull a whole WordPress site between local and live in one click, or use 
 
 DeltaMove moves a complete WordPress site, database and wp-content, between a local development setup (LocalWP, Docker, MAMP, XAMPP, WAMP and similar) and a live server, in either direction, or between two live sites. Use a backup file you download and upload, or push and pull straight between sites.
 
+Website, step-by-step tutorial with videos, and documentation: [deltamove.tawfiq.me](https://deltamove.tawfiq.me/).
+
 What sets it apart from other migration and backup plugins:
 
 * **Push and pull in one click.** Connect two sites once with a key, then copy one over the other. No downloads, no uploads, no upload size limit.
@@ -100,6 +102,10 @@ To push and pull instead:
 4. Click Push or Pull next to the connected site.
 
 == Frequently Asked Questions ==
+
+= Is there a tutorial? =
+
+Yes. The [DeltaMove tutorial](https://deltamove.tawfiq.me/tutorial.html) walks through every task with a short video: backup and restore, connecting a local and a live site, pull, push, undo and more. The [documentation](https://deltamove.tawfiq.me/docs.html) lists every setting and command.
 
 = What is not included in a backup? =
 
