@@ -177,14 +177,7 @@ BODY = f'''
 </ul>
 </div></section>
 
-<section class="band" id="tested"><div class="wrap">
-<h2>Tested with the plugins and hosts you use</h2>
-<p class="lead">Each was moved with a backup and restore, a push and a pull between two sites at different addresses, then an undo, and checked on the receiving site.</p>
-<ul class="chips" data-r>{"".join(f'<li>{n}{f"<small>{v}</small>" if v else ""}</li>' for n,v in TESTED)}</ul>
-<p style="margin-top:24px;color:var(--mute)">WordPress 7.1 on PHP 8.3 with MariaDB 10.11, plus WP Engine and Hostinger Cloud hosting. Requires WordPress 5.6+, PHP 7.4+ and MySQL or MariaDB.</p>
-</div></section>
-
-<section class="band alt" id="cli"><div class="wrap grid2">
+<section class="band" id="cli"><div class="wrap grid2">
 <div>
 <h2>Also on the command line</h2>
 <p class="lead">Every action has a WP-CLI command, so you can script backups with cron or push from a deploy step.</p>
@@ -198,7 +191,7 @@ BODY = f'''
 </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+<section class="band alt" id="faq"><div class="wrap" style="max-width:860px">
 <h2>Questions</h2>
 {"".join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q,a in FAQ)}
 <p style="margin-top:24px">More answers in the <a href="docs.html#troubleshooting">troubleshooting guide</a>.</p>

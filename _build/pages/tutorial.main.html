@@ -1,0 +1,237 @@
+
+<section class="band pagehead"><div class="wrap"><h1>DeltaMove tutorial</h1><p>From installing the plugin to your first push, step by step, with a short video for every task. Every section stands on its own.</p></div></section>
+<section class="band"><div class="wrap doc">
+<aside aria-label="On this page"><a href="#intro">Before you start</a><a href="#install">1. Install DeltaMove</a><a href="#tour">2. A tour of the screen</a><a href="#backup">3. Move a site with a backup file</a><a href="#connect">4. Connect local and live</a><a href="#pull">5. Pull the live site to local</a><a href="#push">6. Push your work live</a><a href="#parts">7. Move only some parts</a><a href="#undo">8. Undo a restore, push or pull</a><a href="#paused">9. When the connection drops</a><a href="#livelive">10. Copy staging over production</a><a href="#cli">11. Use WP-CLI</a><a href="#recipes">12. Everyday recipes</a><a href="#trouble">13. Troubleshooting</a><a href="#faq">14. FAQ</a></aside>
+<article class="tut">
+
+<h2 id="intro">Before you start</h2>
+<p>DeltaMove copies a whole WordPress site, its database and everything in wp-content, from one place to another. You can do that in two ways:</p>
+<ul>
+<li><strong>With a backup file.</strong> Create a <code>.deltamove</code> file on one site, download it, and restore it on the other. Good for a one-off move, a new host, or a safety copy.</li>
+<li><strong>With push and pull.</strong> Connect two sites once with a key, then copy one over the other with a single click. Good for everyday work between a local site and a live site. After the first transfer, only files that changed are sent.</li>
+</ul>
+<p>Three words come up a lot in this tutorial:</p>
+<ul>
+<li><strong>Local site</strong>: a copy of WordPress on your own computer, for example in LocalWP, Docker, MAMP, XAMPP or WAMP.</li>
+<li><strong>Live site</strong>: a site on a web server that visitors can reach, including a staging site.</li>
+<li><strong>Push</strong> replaces the other site with this one. <strong>Pull</strong> replaces this site with the other one.</li>
+</ul>
+<h3>What you need</h3>
+<ul>
+<li>WordPress 5.6 or later and PHP 7.4 or later (64-bit) on both sites.</li>
+<li>A MySQL or MariaDB database. Single-site installs only, for now.</li>
+<li>An administrator account on both sites.</li>
+<li>Free disk space of about twice the size of what you move on the site that receives the copy. DeltaMove checks this before it starts.</li>
+<li>For push and pull: https on every live site. Local sites can use plain http.</li>
+</ul>
+<p class="note warn"><strong>Important:</strong> A restore, push or pull <em>replaces</em> the database and files of the receiving site. You can undo it for 24 hours, but make sure you are pointing it at the right site, especially when pushing to a live site.</p>
+
+<h2 id="install">1. Install DeltaMove</h2>
+<p>DeltaMove has to be installed on <strong>both</strong> sites: the one you copy from and the one you copy to.</p>
+<ol class="howto">
+<li>In the WordPress admin, go to <strong>Plugins &rsaquo; Add New Plugin</strong>.</li>
+<li>Search for <strong>DeltaMove</strong>.</li>
+<li>Click <strong>Install Now</strong> on "DeltaMove – Migration, Backup &amp; Push/Pull", then <strong>Activate</strong>.</li>
+<li>A new <strong>DeltaMove</strong> item appears in the admin menu.</li>
+</ol>
+<p>You can also download the zip from <a href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">WordPress.org</a> and upload it under <strong>Plugins &rsaquo; Add New Plugin &rsaquo; Upload Plugin</strong>.</p>
+<p class="note tip"><strong>Tip:</strong> Use the same DeltaMove version on both sites. When you update one, update the other too.</p>
+
+<h2 id="tour">2. A tour of the DeltaMove screen</h2>
+<p>Everything happens on one screen. Open <strong>DeltaMove</strong> in the admin menu and you'll see, from top to bottom:</p>
+<figure class="shot"><img src="assets/img/screenshot-1.webp" alt="The DeltaMove screen with What to include, Back up this site, Upload a backup and the Backups list" width="1280" height="860" loading="lazy"><figcaption>The top half: what to include, backup, upload and your backups.</figcaption></figure>
+<ul>
+<li><strong>What to include</strong>: tick boxes for Database, Media, Plugins, Themes and Other files. They apply to backups, pushes and pulls. <strong>Skip files</strong> opens a box for files and folders to leave out.</li>
+<li><strong>Back up this site</strong>: the <strong>Create backup</strong> button.</li>
+<li><strong>Upload a backup</strong>: the <strong>Choose file</strong> button, for a <code>.deltamove</code> file from another site.</li>
+<li><strong>Backups</strong>: your backup files, each with <strong>Download</strong>, <strong>Copy link</strong>, <strong>Restore</strong> and <strong>Delete</strong>.</li>
+<li><strong>Push and pull</strong>: <strong>Connect a site</strong> (paste another site's key), <strong>This site's connection key</strong> (the key to give to another site), and the list of connected sites with <strong>Pull</strong> and <strong>Push</strong> buttons.</li>
+</ul>
+
+<h2 id="backup">3. Move a site with a backup file</h2>
+<p>This works between any two sites, even when they can't reach each other, for example a local site and a host that blocks incoming connections.</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/01-backup.mp4" poster="assets/video/01-backup.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Create a backup"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Create a backup</span></div><figcaption>Creating a backup and downloading it, start to finish.</figcaption></figure>
+<h3>Step 1: Create the backup</h3>
+<ol class="howto">
+<li>On the site you are copying <strong>from</strong>, open <strong>DeltaMove</strong>.</li>
+<li>Under <strong>What to include</strong>, leave everything ticked to copy the whole site.</li>
+<li>Click <strong>Create backup</strong>. A progress bar shows how far it has got. Keep the page open; if it closes, open DeltaMove again and it carries on.</li>
+<li>When it says <strong>Backup complete</strong>, the new file appears under <strong>Backups</strong>.</li>
+</ol>
+<h3>Step 2: Download it</h3>
+<p>Click <strong>Download</strong> next to the backup. In Chrome, Edge and Opera, DeltaMove asks where to save the file, then downloads it in pieces and checks that every byte arrived. Large backups download reliably even on hosts that cut off long requests.</p>
+<p class="note tip"><strong>Tip:</strong> Prefer a download manager? Click <strong>Copy link</strong>. It makes a link that works without a login for one hour. Keep it to yourself: anyone with the link can download your site.</p>
+<h3>Step 3: Upload it to the other site</h3>
+<figure class="vid"><div class="vidbox"><video src="assets/video/02-restore.mp4" poster="assets/video/02-restore.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Upload and restore"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Upload and restore</span></div><figcaption>Uploading the backup to another site and restoring it.</figcaption></figure>
+<ol class="howto">
+<li>On the site you are copying <strong>to</strong>, install DeltaMove and open it.</li>
+<li>Under <strong>Upload a backup</strong>, click <strong>Choose file</strong> and pick the <code>.deltamove</code> file.</li>
+<li>It uploads in pieces, so the server's upload size limit doesn't matter. When it says <strong>Upload complete</strong>, the file is listed under <strong>Backups</strong>.</li>
+</ol>
+<h3>Step 4: Restore</h3>
+<ol class="howto">
+<li>Click <strong>Restore</strong> next to the backup.</li>
+<li>DeltaMove shows what will be replaced and any warnings, for example if the PHP or WordPress versions differ. Read them, then confirm.</li>
+<li>DeltaMove first verifies the whole file. A damaged or cut-off backup is refused before anything changes.</li>
+<li>When it says <strong>Restore complete</strong>, click <strong>Log in</strong>. Use the <strong>username and password from the site you copied from</strong>, because its database came along.</li>
+</ol>
+<p>The site keeps its own address. Links, image paths and settings are updated to match it automatically, and the destination's wp-config.php and WordPress core files are left as they were.</p>
+<p class="note tip"><strong>Tip:</strong> Have SFTP access? You can also copy a backup into <code>wp-content/uploads/deltamove-backups</code> yourself. It then shows up under Backups, ready to restore.</p>
+
+<h2 id="connect">4. Connect your local site and your live site</h2>
+<p>Push and pull need the two sites to be connected once. The <strong>local site always starts the transfer</strong>, because a live server can't reach a computer behind your home router. So the key goes from the live site to the local site.</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/03-connect.mp4" poster="assets/video/03-connect.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Connect two sites"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Connect two sites</span></div><figcaption>Copying the key from the live site and connecting it on the local site.</figcaption></figure>
+<figure class="shot"><img src="assets/img/screenshot-2.webp" alt="The Push and pull section with Connect a site, This site's connection key and a connected site with Pull and Push buttons" width="1280" height="860" loading="lazy"><figcaption>Connect a site on the left, this site's key on the right, connected sites below.</figcaption></figure>
+<ol class="howto">
+<li>On the <strong>live site</strong>, open DeltaMove and find <strong>This site's connection key</strong>. Click <strong>Copy</strong>.</li>
+<li>On the <strong>local site</strong>, open DeltaMove. Under <strong>Connect a site</strong>, paste the key (it starts with <code>deltamove1:</code>) and click <strong>Connect</strong>.</li>
+<li>You'll see <strong>Connected. You can now push to or pull from that site.</strong> The live site now appears in the list with <strong>Pull</strong> and <strong>Push</strong> buttons.</li>
+</ol>
+<p class="note warn"><strong>Important:</strong> Treat the connection key like a password. Anyone who has it can replace or copy your site. If it leaks, click <strong>Regenerate key</strong> on the live site; every site connected with the old key stops working until you paste the new one.</p>
+<p>The key itself never travels over the network. Each request is signed with it, expires after ten minutes and can't be replayed. If your local site shows "This is a local site, which a live site cannot reach", that is expected: always paste the live site's key into the local site, not the other way round.</p>
+
+<h2 id="pull">5. Pull the live site to your local site</h2>
+<p>A pull replaces your local site with a fresh copy of the live one. It's the usual first step before you start working locally.</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/04-pull.mp4" poster="assets/video/04-pull.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Pull the live site"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Pull the live site</span></div><figcaption>Pulling the live site into the local site.</figcaption></figure>
+<ol class="howto">
+<li>On the <strong>local site</strong>, open DeltaMove.</li>
+<li>Under <strong>What to include</strong>, choose what to bring over. Leave everything ticked for a full copy.</li>
+<li>Leave <strong>Send only files that changed</strong> ticked.</li>
+<li>Click <strong>Pull</strong> next to the live site and confirm.</li>
+<li>Watch the progress. When it says <strong>Pull complete</strong>, log in with the <strong>live site's</strong> username and password.</li>
+</ol>
+<h3>Skip a huge media library</h3>
+<p>Working on a theme doesn't need 20 GB of uploads on your laptop. DeltaMove can show the live site's images on your local site instead:</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/09-media.mp4" poster="assets/video/09-media.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Media from the live site"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Media from the live site</span></div><figcaption>Pulling without Media, then browsing the Media Library with images loaded from the live site.</figcaption></figure>
+<ol class="howto">
+<li>Untick <strong>Media</strong> under What to include.</li>
+<li>Tick <strong>Show missing media from the other site</strong>.</li>
+<li>Click <strong>Pull</strong>.</li>
+</ol>
+<p>Afterwards, any upload that is missing locally is loaded from the live site. Files you do have locally are used as before, and nothing is downloaded. A notice at the top of the DeltaMove screen tells you it's on; click <strong>Stop</strong> there to turn it off.</p>
+
+<h2 id="push">6. Push your work live</h2>
+<p>When your local changes are ready, a push replaces the live site with your local site.</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/05-push.mp4" poster="assets/video/05-push.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Push only what changed"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Push only what changed</span></div><figcaption>Pushing local changes. Files that are already the same are skipped.</figcaption></figure>
+<ol class="howto">
+<li>On the <strong>local site</strong>, open DeltaMove.</li>
+<li>Choose what to send under <strong>What to include</strong>. See the next section for sending only some parts.</li>
+<li>Leave <strong>Send only files that changed</strong> ticked. The live site tells your local site which files it already has, and only the rest are sent. The database is always sent in full.</li>
+<li>Click <strong>Push</strong> next to the live site and read the confirmation carefully: visitors see the pushed site as soon as it finishes.</li>
+<li>When it says <strong>Push complete</strong>, use the link to open the live site. Log in there with your <strong>local site's</strong> username and password if you sent the database.</li>
+</ol>
+<p>While the push runs, the live site keeps serving the old version. The new database is built in temporary tables and new files wait in a holding folder; both are switched in together at the end.</p>
+<p class="note warn"><strong>Important:</strong> Pushing the database replaces everything in the live database, including orders, comments and form entries that arrived since your last pull. On a shop or a busy site, pull first, or push without the Database (see the next section).</p>
+
+<h2 id="parts">7. Move only some parts</h2>
+<p>The <strong>What to include</strong> boxes apply to backups, pushes and pulls:</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/07-parts.mp4" poster="assets/video/07-parts.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Choose parts and skip files"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Choose parts and skip files</span></div><figcaption>Leaving out the Database and Media, and listing files to skip.</figcaption></figure>
+<ul>
+<li><strong>Database</strong>: posts, pages, settings, users, and the tables of plugins such as WooCommerce.</li>
+<li><strong>Media</strong>: the uploads folder.</li>
+<li><strong>Plugins</strong> and <strong>Themes</strong>: those folders in wp-content.</li>
+<li><strong>Other files</strong>: everything else in wp-content, such as languages.</li>
+</ul>
+<p>Only what you tick is replaced on the other site. If you leave out the Database, users stay logged in and orders and comments on the live site are untouched.</p>
+<h3>Common combinations</h3>
+<ul>
+<li><strong>Push a theme update</strong>: tick only Themes, then Push.</li>
+<li><strong>Get fresh content for testing</strong>: tick only Database, then Pull.</li>
+<li><strong>Update plugins and theme without touching live content</strong>: tick Plugins and Themes, then Push.</li>
+</ul>
+<h3>Skip files and folders</h3>
+<p>Click <strong>Skip files</strong> and list what to leave out, one per line:</p>
+<ul>
+<li>A name such as <code>*.zip</code> or <code>old-theme</code> is skipped wherever it appears.</li>
+<li>A path such as <code>uploads/2019</code> is counted from wp-content.</li>
+</ul>
+<p>The list is saved for next time. Caches, other backup plugins' archives, <code>.git</code> and <code>node_modules</code> folders are always left out, so you don't need to list them.</p>
+
+<h2 id="undo">8. Undo a restore, push or pull</h2>
+<p>For 24 hours after a restore, push or pull, the site that was replaced keeps its old database and files.</p>
+<figure class="vid"><div class="vidbox"><video src="assets/video/06-undo.mp4" poster="assets/video/06-undo.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Undo a push"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Undo a push</span></div><figcaption>Undoing a push on the live site.</figcaption></figure>
+<ol class="howto">
+<li>Open DeltaMove on the site that was <strong>replaced</strong>. After a pull or restore, that's this site. After a push, it's the site you pushed <strong>to</strong>.</li>
+<li>Click <strong>Undo restore</strong> and confirm. The previous database and files come back, and files the restore added are removed.</li>
+<li>Log in with the username and password the site had <strong>before</strong> the restore.</li>
+</ol>
+<p>Happy with the result? Click <strong>Keep the restore</strong> to free the space straight away. Otherwise DeltaMove deletes the old copy on its own after a day.</p>
+<p class="note tip"><strong>Tip:</strong> Only the most recent restore can be undone. If you restore again, the earlier one can no longer be undone.</p>
+
+<h2 id="paused">9. When the connection drops</h2>
+<p>Push and pull send your site in pieces. If your internet drops in the middle:</p>
+<ol class="howto">
+<li>DeltaMove keeps trying for 5 minutes and shows a countdown.</li>
+<li>If the connection comes back, the transfer simply carries on from where it stopped.</li>
+<li>If not, the transfer pauses. Nothing on the site being replaced has changed yet.</li>
+</ol>
+<figure class="vid"><div class="vidbox"><video src="assets/video/08-paused.mp4" poster="assets/video/08-paused.jpg" muted loop playsinline controls preload="none" width="1280" height="800" aria-label="Resume a paused push"></video><span class="vidtag" aria-hidden="true">&#9654; Watch: Resume a paused push</span></div><figcaption>The connection drops, the push pauses, and Resume finishes it. The 5-minute wait is sped up.</figcaption></figure>
+<p>The DeltaMove screen then shows <strong>Resume</strong> and <strong>Clean up</strong>, even after you reload the page.</p>
+<ul>
+<li><strong>Resume</strong> continues from where it stopped.</li>
+<li><strong>Clean up</strong> deletes the unfinished temporary files and database tables on both sites. Neither site is changed.</li>
+</ul>
+<p>Backups and restores work the same way: if the page closes, open DeltaMove again and it carries on.</p>
+
+<h2 id="livelive">10. Copy staging over production (live to live)</h2>
+<p>Two live sites connect exactly like local and live. Pick one site to start the transfers from, usually staging:</p>
+<ol class="howto">
+<li>On <strong>production</strong>, copy <strong>This site's connection key</strong>.</li>
+<li>On <strong>staging</strong>, paste it under <strong>Connect a site</strong> and click <strong>Connect</strong>.</li>
+<li>On staging, click <strong>Push</strong> to copy staging over production, or <strong>Pull</strong> to refresh staging from production.</li>
+</ol>
+<p>Both sites need https. Production can be undone for a day after a push, from its own DeltaMove screen.</p>
+
+<h2 id="cli">11. Use WP-CLI</h2>
+<p>Everything on the screen is also available from the command line, which is handy for scripts and very large sites. In LocalWP, right-click the site and choose <strong>Open site shell</strong>.</p>
+<h3>Backups</h3>
+<div class="cmd"><code>wp deltamove export</code><button type="button">Copy</button></div>
+<p>Creates a backup. Add <code>--only=database,media</code> for some parts and <code>--exclude="*.zip,uploads/2019"</code> to skip files.</p>
+<div class="cmd"><code>wp deltamove list</code><button type="button">Copy</button></div>
+<div class="cmd"><code>wp deltamove verify &lt;file&gt;</code><button type="button">Copy</button></div>
+<p>Checks a backup without restoring it.</p>
+<div class="cmd"><code>wp deltamove import &lt;file&gt;</code><button type="button">Copy</button></div>
+<p>Restores a backup, by path or by the name of one in the backups folder. <code>--yes</code> skips the question.</p>
+<h3>Connecting</h3>
+<div class="cmd"><code>wp deltamove key</code><button type="button">Copy</button></div>
+<p>Shows this site's connection key. <code>--regenerate</code> makes a new one.</p>
+<div class="cmd"><code>wp deltamove connect &lt;key&gt;</code><button type="button">Copy</button></div>
+<div class="cmd"><code>wp deltamove sites</code><button type="button">Copy</button></div>
+<h3>Push and pull</h3>
+<div class="cmd"><code>wp deltamove pull &lt;site&gt;</code><button type="button">Copy</button></div>
+<div class="cmd"><code>wp deltamove push &lt;site&gt;</code><button type="button">Copy</button></div>
+<p><code>&lt;site&gt;</code> is the id or address from <code>wp deltamove sites</code>. Both take <code>--only</code>, <code>--exclude</code>, <code>--all-files</code> (send unchanged files too) and <code>--yes</code>. Pull also takes <code>--remote-media</code> to show left-out media from the other site.</p>
+<h3>Undo and paused transfers</h3>
+<div class="cmd"><code>wp deltamove undo</code><button type="button">Copy</button></div>
+<p>Undoes the last restore, push or pull into this site. <code>--discard</code> keeps the change and frees the space.</p>
+<div class="cmd"><code>wp deltamove resume &lt;job&gt;</code><button type="button">Copy</button></div>
+<div class="cmd"><code>wp deltamove discard &lt;job&gt;</code><button type="button">Copy</button></div>
+
+<h2 id="recipes">12. Everyday recipes</h2>
+<h3>Daily local development</h3>
+<ol class="howto"><li>Morning: tick only <strong>Database</strong> and <strong>Pull</strong>, to get the latest content.</li><li>Work on your theme or plugins locally.</li><li>When ready: tick <strong>Plugins</strong> and <strong>Themes</strong> and <strong>Push</strong>. Live content, orders and users are untouched.</li></ol>
+<h3>Move to a new host</h3>
+<ol class="howto"><li>Install WordPress and DeltaMove on the new host, with https on.</li><li>On the old site, create a backup and download it, or connect the two sites and push.</li><li>Restore it on the new host, check everything, then point your domain at the new host.</li></ol>
+<h3>A safety copy before a big update</h3>
+<ol class="howto"><li>Create a backup with everything ticked and download it.</li><li>Run your updates.</li><li>If something breaks, restore the backup.</li></ol>
+<h3>Nightly backups with cron</h3>
+<p>Add a cron job in your hosting panel that runs, for example at 3 AM:</p>
+<div class="cmd"><code>cd /path/to/your/site &amp;&amp; wp deltamove export --quiet</code><button type="button">Copy</button></div>
+<p>Backups stay in <code>wp-content/uploads/deltamove-backups</code> until you delete them, so remove old ones from time to time.</p>
+
+<h2 id="trouble">13. Troubleshooting</h2>
+<details><summary>"The connection key was not accepted"</summary><div><p>The message ends with the reason. <strong>signature mismatch</strong> means the key was regenerated on the other site, or DeltaMove was reinstalled there: copy the current key from the other site and connect again. <strong>request received twice</strong> means a cache in front of the other site answered with an old reply: make sure both sites run the same DeltaMove version and ask the host to turn off caching for <code>/wp-json/deltamove/</code>. If it says the signature was removed, ask the host to let requests to <code>/wp-json/deltamove/</code> through unchanged.</p></div></details><details><summary>"A firewall blocked the request"</summary><div><p>A firewall in front of the other site refused the request before WordPress saw it. On Hostinger, open Websites, then Dashboard, Performance, CDN, Manage, and on the Security tab set the level to Medium or Low, or turn the CDN off while you transfer. On other hosts, allow requests to <code>/wp-json/deltamove/</code> in the firewall or security plugin. Security plugins that turn off the REST API for visitors (Wordfence, iThemes, All In One WP Security and others) don't stop DeltaMove.</p></div></details><details><summary>"The other site does not use https"</summary><div><p>Live sites must use https, because a push or pull carries your whole site. Turn on SSL for that site (most hosts offer a free certificate), then copy its key again. Local addresses such as <code>.local</code>, <code>.test</code>, <code>localhost</code> and private network addresses can use plain http.</p></div></details><details><summary>The other site uses a self-signed certificate</summary><div><p>Certificates of local addresses aren't checked. To skip the check for another site too, add this on the site that starts the transfer, for example in a small must-use plugin:</p><div class="cmd"><code>add_filter( 'deltamove_sslverify', '__return_false' );</code><button type="button">Copy</button></div></div></details><details><summary>The downloaded file is smaller than the backup</summary><div><p>Some hosts stop a long request without telling the browser. In Chrome, Edge or Opera, use the Download button: it saves in pieces and checks the size. In other browsers, use Copy link with a download manager, or copy the file from <code>wp-content/uploads/deltamove-backups</code> over SFTP. A restore refuses a cut-off file, so you can't restore half a site by accident.</p></div></details><details><summary>My download manager saves a file called admin.php</summary><div><p>The Download button needs you to be logged in, and a download manager isn't. Use Copy link instead: the link works without a login for one hour.</p></div></details><details><summary>"Not enough free disk space"</summary><div><p>A restore needs room for the backup plus a second copy of the files it restores, and the replaced files are kept for a day for undo. Free up space, delete old backups on the DeltaMove screen, click Keep the restore on an earlier restore, or move fewer parts at once (for example the database first, then media).</p></div></details><details><summary>I can't log in after a restore or pull</summary><div><p>Use the username and password from the site you copied from: the database came with it. If you need the old login back, the site can be undone for a day. If you left out the Database, nothing changes and everyone stays logged in.</p></div></details><details><summary>Pages still show the old address or old styles</summary><div><p>DeltaMove clears Elementor, Divi and Beaver Builder CSS and the caches of WP Rocket, LiteSpeed, W3 Total Cache and others. If a host-level cache or CDN still serves old pages, purge it in your hosting panel, then reload with your browser cache cleared.</p></div></details>
+<p>Still stuck? Ask on the <a href="https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/">support forum</a> and include the exact message DeltaMove showed.</p>
+
+<h2 id="faq">14. FAQ</h2>
+<details><summary>Is there a size limit or a paid version?</summary><div><p>No. DeltaMove works in short steps and sends files in pieces, so a 10 GB site moves the same way as a small one. Every feature is in the free plugin.</p></div></details><details><summary>What is left out of a backup?</summary><div><p>wp-config.php and WordPress core files (the destination keeps its own), cache and upgrade folders, the object-cache.php and advanced-cache.php drop-ins, other backup plugins' archives, <code>.git</code> and <code>node_modules</code> folders, must-use plugins and files that hosts add themselves, and DeltaMove itself.</p></div></details><details><summary>Which database tables are copied?</summary><div><p>Every table that starts with the site's table prefix, including tables from WooCommerce, Yoast SEO, Elementor and other plugins. Tables of another WordPress site in the same database are left out. Tables that exist only on the site being replaced are kept. Views, triggers and stored routines aren't copied.</p></div></details><details><summary>Does the site I'm replacing go down during the transfer?</summary><div><p>No. The new database is built in temporary tables and new files wait in a holding folder. Both are switched in together at the very end, so visitors see the old site until then.</p></div></details><details><summary>Do I need to change the site address after a move?</summary><div><p>No. Each site keeps its own address. DeltaMove replaces the old address and server paths everywhere in the database, including inside serialized and JSON data, and clears page builder CSS and page caches afterwards.</p></div></details><details><summary>Will a live site stay visible to search engines after a push from local?</summary><div><p>Yes. A live site that allows search engines keeps allowing them, even if your local copy discourages them.</p></div></details><details><summary>Does DeltaMove make scheduled backups?</summary><div><p>Not on its own yet. Schedule <code>wp deltamove export</code> with your host's cron jobs instead (see Everyday recipes).</p></div></details><details><summary>Does it support multisite or SQLite?</summary><div><p>Not yet. DeltaMove works with single-site installs on MySQL or MariaDB. On SQLite, such as WordPress Playground, the screen says so and backups, push and pull stay off.</p></div></details><details><summary>Does DeltaMove send my data anywhere?</summary><div><p>Only to sites you connect yourself. Nothing goes to any third-party service, and DeltaMove collects no data. The one exception is your choice: with media shown from the live site, browsers load those images from the live site.</p></div></details><details><summary>What happens to my backups if I delete the plugin?</summary><div><p>They are kept. To delete them too, add <code>define( 'DELTAMOVE_DELETE_BACKUPS_ON_UNINSTALL', true );</code> to wp-config.php before you delete the plugin.</p></div></details><details><summary>I used a test version called MoveKit.</summary><div><p>Deactivate and delete MoveKit, then install and activate DeltaMove. It takes over MoveKit's backups, connections and settings, and it can still restore <code>.movekit</code> files.</p></div></details>
+<p>Looking for every option in one place? See the <a href="docs.html">documentation</a>.</p>
+</article></div></section>
+
+<script>(()=>{const vs=[...document.querySelectorAll('.vid video')];const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const v of vs){const box=v.parentElement;v.addEventListener('play',()=>box.classList.add('on'));
+v.addEventListener('pointerdown',()=>{v.dataset.user='1'});
+box.querySelector('.vidtag').addEventListener('click',()=>{v.dataset.user='1';v.preload='auto';v.play()});}
+if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;
+if(e.isIntersecting&&e.intersectionRatio>=.6){if(!v.dataset.user){v.preload='auto';v.play().catch(()=>{})}}else if(!v.paused){v.pause()}}},{threshold:[0,.6]});
+vs.forEach(v=>io.observe(v));}})();</script>

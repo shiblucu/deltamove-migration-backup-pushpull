@@ -11,7 +11,7 @@ SUPPORT = "https://wordpress.org/support/plugin/deltamove-migration-backup-pushp
 GITHUB = "https://github.com/shiblucu/deltamove-migration-backup-pushpull"
 VERSION = "1.0.2"
 
-NAV = [("index.html#features","Features"),("index.html#how","How it works"),("docs.html","Docs"),("changelog.html","Changelog"),(GITHUB,"GitHub")]
+NAV = [("index.html#features","Features"),("index.html#how","How it works"),("tutorial.html","Tutorial"),("docs.html","Docs"),("changelog.html","Changelog"),(GITHUB,"GitHub")]
 
 def header(cur):
     links = "".join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
@@ -26,7 +26,7 @@ FOOTER = f'''<footer class="band"><div class="wrap">
 <div><a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
 <p>Free WordPress migration, backup and push/pull. GPLv2 or later. Version {VERSION}.</p></div>
 <div><h3>Plugin</h3><a href="{WPORG}">WordPress.org page</a><a href="{ZIP}">Download zip</a><a href="changelog.html">Changelog</a></div>
-<div><h3>Help</h3><a href="docs.html">Documentation</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="{SUPPORT}">Support forum</a></div>
+<div><h3>Help</h3><a href="tutorial.html">Tutorial</a><a href="docs.html">Documentation</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="{SUPPORT}">Support forum</a></div>
 <div><h3>Project</h3><a href="{GITHUB}">Source on GitHub</a><a href="{GITHUB}/issues">Report an issue</a><a href="privacy.html">Privacy</a></div>
 <p class="legal">Made by <a style="display:inline" href="https://tawfiq.me">Tawfiqur Rahman</a>. WordPress is a trademark of the WordPress Foundation; DeltaMove is not affiliated with or endorsed by it.</p>
 </div></footer>'''

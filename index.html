@@ -23,7 +23,7 @@
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
 <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-<nav class="links" id="nav" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull">GitHub</a><a class="btn primary small" href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">Download free</a></nav>
+<nav class="links" id="nav" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="tutorial.html">Tutorial</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull">GitHub</a><a class="btn primary small" href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">Download free</a></nav>
 </div></header>
 <main id="main">
 
@@ -163,14 +163,7 @@
 </ul>
 </div></section>
 
-<section class="band" id="tested"><div class="wrap">
-<h2>Tested with the plugins and hosts you use</h2>
-<p class="lead">Each was moved with a backup and restore, a push and a pull between two sites at different addresses, then an undo, and checked on the receiving site.</p>
-<ul class="chips" data-r><li>WooCommerce<small>11.3</small></li><li>Elementor<small>4.4</small></li><li>Yoast SEO<small>28.9</small></li><li>Advanced Custom Fields<small>6.8</small></li><li>Gutenberg<small>24.5</small></li><li>Redirection<small>5.10</small></li><li>WP Super Cache<small>3.1</small></li><li>Two Factor<small>0.17</small></li><li>Akismet<small>5.7</small></li><li>Twenty Twenty-Five</li><li>Twenty Twenty-Four</li><li>Twenty Twenty-Three</li></ul>
-<p style="margin-top:24px;color:var(--mute)">WordPress 7.1 on PHP 8.3 with MariaDB 10.11, plus WP Engine and Hostinger Cloud hosting. Requires WordPress 5.6+, PHP 7.4+ and MySQL or MariaDB.</p>
-</div></section>
-
-<section class="band alt" id="cli"><div class="wrap grid2">
+<section class="band" id="cli"><div class="wrap grid2">
 <div>
 <h2>Also on the command line</h2>
 <p class="lead">Every action has a WP-CLI command, so you can script backups with cron or push from a deploy step.</p>
@@ -184,7 +177,7 @@
 </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+<section class="band alt" id="faq"><div class="wrap" style="max-width:860px">
 <h2>Questions</h2>
 <details><summary>Is there a size limit or a paid version?</summary><div><p>No. DeltaMove works in short steps and sends files in pieces, so sites of many gigabytes move the same way as small ones. There is no paid version and no feature is held back.</p></div></details><details><summary>Do both sites need DeltaMove?</summary><div><p>Yes. Install it on the site you copy from and the site you copy to. For push and pull, the live site shows a connection key that you paste into your local site.</p></div></details><details><summary>My local site isn't reachable from the internet. Can I still push?</summary><div><p>Yes. The local site always starts the transfer, so it works from behind a home router or a local-only address. No tunnel is needed.</p></div></details><details><summary>What isn't included in a backup?</summary><div><p>wp-config.php and WordPress core files, which the destination keeps. Also caches, other backup plugins' archives, <code>.git</code> and <code>node_modules</code> folders, files hosts add themselves, and DeltaMove itself. You can add your own under Skip files.</p></div></details><details><summary>What happens if my internet drops mid-transfer?</summary><div><p>DeltaMove keeps trying for 5 minutes with a countdown. If the connection comes back, the transfer carries on. If not, it pauses with nothing on the site being replaced changed yet, and you can Resume or Clean up later.</p></div></details><details><summary>Does DeltaMove send data anywhere?</summary><div><p>Only to sites you connect yourself. Nothing goes to any third-party service and the plugin collects no user data.</p></div></details><details><summary>Does it support multisite or SQLite?</summary><div><p>Not yet. DeltaMove works with single-site installs on MySQL or MariaDB, which nearly every host uses. On SQLite it says so and keeps backups, push and pull off.</p></div></details><details><summary>Does it make scheduled backups?</summary><div><p>Not yet. Backups are made when you click Create backup or run <code>wp deltamove export</code>, which you can schedule with your host's cron jobs.</p></div></details>
 <p style="margin-top:24px">More answers in the <a href="docs.html#troubleshooting">troubleshooting guide</a>.</p>
@@ -203,7 +196,7 @@
 <div><a class="brand" href="index.html"><img src="assets/img/icon-256.png" alt="" width="32" height="32"><span>Delta<b>Move</b></span></a>
 <p>Free WordPress migration, backup and push/pull. GPLv2 or later. Version 1.0.2.</p></div>
 <div><h3>Plugin</h3><a href="https://wordpress.org/plugins/deltamove-migration-backup-pushpull/">WordPress.org page</a><a href="https://downloads.wordpress.org/plugin/deltamove-migration-backup-pushpull.latest-stable.zip">Download zip</a><a href="changelog.html">Changelog</a></div>
-<div><h3>Help</h3><a href="docs.html">Documentation</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/">Support forum</a></div>
+<div><h3>Help</h3><a href="tutorial.html">Tutorial</a><a href="docs.html">Documentation</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull/">Support forum</a></div>
 <div><h3>Project</h3><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull">Source on GitHub</a><a href="https://github.com/shiblucu/deltamove-migration-backup-pushpull/issues">Report an issue</a><a href="privacy.html">Privacy</a></div>
 <p class="legal">Made by <a style="display:inline" href="https://tawfiq.me">Tawfiqur Rahman</a>. WordPress is a trademark of the WordPress Foundation; DeltaMove is not affiliated with or endorsed by it.</p>
 </div></footer>
