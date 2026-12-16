@@ -6,7 +6,7 @@ Pages: `index.html` (home), `docs.html`, `changelog.html`, `privacy.html`, `404.
 
 ## Before going live
 
-1. Open `_build/build.py`, set `SITE` to the real address (currently the GitHub Pages address; no trailing slash).
+1. Open `_build/build.py`, set `SITE` to the real address (currently https://deltamove.tawfiq.me; no trailing slash). The CNAME file tells GitHub Pages which domain to serve.
 2. Run `python3 _build/build.py` (Python 3.8+, nothing to install). It rewrites the HTML pages, `sitemap.xml` and `robots.txt` with the right canonical links and social preview address.
 
 Page text lives in `_build/pages/*.py`; the shared header, footer and links (WordPress.org, GitHub, support) are at the top of `_build/build.py`. Styles are in `assets/style.css`. After a plugin release, update `VERSION` in `build.py` and add the entry in `_build/pages/c_changelog.py`, then rebuild.

@@ -2,7 +2,7 @@
 """Builds the DeltaMove site: python3 _build/build.py  (writes the .html files one folder up).
 Set SITE to the final address before building, so canonical links, the sitemap and social previews are right."""
 import pathlib, datetime
-SITE = "https://shiblucu.github.io/deltamove-migration-backup-pushpull"   # change to the real domain, no trailing slash
+SITE = "https://deltamove.tawfiq.me"   # change to the real domain, no trailing slash
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = pathlib.Path(__file__).resolve().parent / "pages"
 WPORG = "https://wordpress.org/plugins/deltamove-migration-backup-pushpull/"

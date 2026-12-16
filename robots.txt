@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /_build/
-Sitemap: https://shiblucu.github.io/deltamove-migration-backup-pushpull/sitemap.xml
+Sitemap: https://deltamove.tawfiq.me/sitemap.xml
