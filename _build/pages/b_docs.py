@@ -27,7 +27,7 @@ TS = [
 ]
 toc = "".join(f'<a href="#{i}">{t}</a>' for i,t in TOC)
 BODY = f'''
-<section class="band pagehead"><div class="wrap"><h1>Documentation</h1><p>Everything you need to move, back up and restore WordPress sites with DeltaMove {VERSION}.</p></div></section>
+<section class="band pagehead"><div class="wrap"><h1>Documentation</h1><p>The reference for DeltaMove {VERSION}: requirements, settings, every command, storage, security and fixes. New to DeltaMove? Start with the <a style="color:#8fd3ff" href="tutorial.html">step-by-step tutorial</a>.</p></div></section>
 <section class="band"><div class="wrap doc">
 <aside aria-label="On this page">{toc}</aside>
 <article>
@@ -35,25 +35,24 @@ BODY = f'''
 <ul><li>WordPress 5.6 or later, PHP 7.4 or later (64-bit).</li><li>A MySQL or MariaDB database. SQLite, as on WordPress Playground, isn't supported.</li><li>Single-site installs. Multisite isn't supported yet.</li><li>DeltaMove installed on both sites. Install it from <a href="{WPORG}">WordPress.org</a> or search for DeltaMove under Plugins, Add New.</li></ul>
 
 <h2 id="backup">Backup and restore</h2>
-<ol><li>On the source site, open DeltaMove in the admin menu and click Create backup, then Download.</li><li>On the destination site, open DeltaMove, click Choose file and upload the backup. It goes up in pieces, so the server's upload limit doesn't matter.</li><li>Click Restore. When it finishes, log in with the username and password from the source site.</li></ol>
-<p>A backup is one <code>.deltamove</code> file holding the database and wp-content. Every piece carries a checksum, and the whole file is verified before a restore changes anything. wp-config.php and WordPress core files on the destination are kept.</p>
+<p class="note tip">Step by step with a video: <a href="tutorial.html#backup">Tutorial, 3. Move a site with a backup file</a>.</p>
+<p>A backup is one <code>.deltamove</code> file holding the database and wp-content. Every piece carries a checksum, and the whole file is verified before a restore changes anything. Uploads go in pieces, so the server's upload limit doesn't matter. wp-config.php and WordPress core files on the destination are kept, and after a restore you log in with the username and password of the site the backup came from.</p>
 
 <h2 id="pushpull">Push and pull</h2>
-<ol><li>Install DeltaMove on both sites.</li><li>On the live site, open DeltaMove and copy the key under This site's connection key.</li><li>On the local site, paste it under Connect a site and click Connect.</li><li>Click Push or Pull next to the connected site.</li></ol>
-<p>Push replaces the live site with your local one. Pull replaces your local site with the live one. The local site always starts the transfer, so it works from behind a home router. Two live sites connect the same way.</p>
-<p>With "Send only files that changed" ticked (the default), the receiving site sends a fingerprint of each file made from its path, size and modification date, and matching files are skipped. Untick it, or use <code>--all-files</code>, to send everything. The database is always sent in full.</p>
-<p class="note">The temporary backups are deleted from both sites as soon as a transfer finishes. The site that was replaced keeps what it replaced for a day, for undo.</p>
+<p class="note tip">Step by step with videos: <a href="tutorial.html#connect">connect the sites</a>, <a href="tutorial.html#pull">pull</a>, <a href="tutorial.html#push">push</a> and <a href="tutorial.html#livelive">live to live</a>.</p>
+<ul><li><strong>Push</strong> replaces the connected site with this one. <strong>Pull</strong> replaces this site with the connected one. Each site keeps its own address.</li><li>The site that starts the transfer, usually your local site, holds the other site's connection key. It always starts the transfer, so it works from behind a home router. Two live sites connect the same way.</li><li>With "Send only files that changed" ticked (the default), the receiving site sends a fingerprint of each file made from its path, size and modification date, and matching files are skipped. Untick it, or use <code>--all-files</code>, to send everything. The database is always sent in full.</li><li>The temporary backups are deleted from both sites as soon as a transfer finishes. The replaced site keeps what it replaced for a day, for undo.</li><li>If the connection drops, DeltaMove retries for 5 minutes, then pauses. See <a href="tutorial.html#paused">When the connection drops</a>.</li></ul>
 
 <h2 id="parts">Choose what to move</h2>
+<p class="note tip">Walkthrough with a video: <a href="tutorial.html#parts">Tutorial, 7. Move only some parts</a>.</p>
 <p>Before a backup, push or pull, choose the database, media, plugins, themes and other wp-content files. A restore replaces only what the backup includes, and if the database is left out, everyone stays logged in.</p>
 <p>Under Skip files, list files and folders to leave out, such as <code>*.zip</code> or <code>uploads/2019</code>. Caches, other backup plugins' archives, <code>.git</code> and <code>node_modules</code> folders, the object-cache.php and advanced-cache.php drop-ins, must-use plugins and files hosts add themselves are always left out.</p>
 <p>Every table starting with the site's table prefix is included, with its serialized and JSON data. Tables of another WordPress site in the same database are left out, tables that exist only on the site being replaced are kept, and database views, triggers and stored routines aren't included.</p>
 
 <h2 id="undo">Undo</h2>
-<p>For a day after a restore, push or pull, the replaced database and files are kept. Click Undo restore on the DeltaMove screen to put the site back. After a push, the button is on the site you pushed to. Click Keep the restore to free the space sooner, or run <code>wp deltamove undo</code>.</p>
+<p>The replaced database and files are kept for a day after a restore, push or pull. Undo puts them back, from the DeltaMove screen of the site that was replaced or with <code>wp deltamove undo</code>. Keep the restore, or <code>--discard</code>, frees the space sooner. Video: <a href="tutorial.html#undo">Tutorial, 8. Undo</a>.</p>
 
 <h2 id="media">Media from the live site</h2>
-<p>A 20 GB uploads folder doesn't need copying just to work on a theme. Tick "Show missing media from the other site", then pull without Media. When a page asks for an upload that isn't on your local site, its address points at the live site instead. Files that exist locally are used as before, and nothing is written to disk. It's off unless you tick it; stop it any time from the notice on the DeltaMove screen.</p>
+<p>A 20 GB uploads folder doesn't need copying just to work on a theme. Tick "Show missing media from the other site", then pull without Media. When a page asks for an upload that isn't on your local site, its address points at the live site instead. Files that exist locally are used as before, and nothing is written to disk. It's off unless you tick it; stop it any time from the notice on the DeltaMove screen. Video: <a href="tutorial.html#pull">Tutorial, 5. Pull the live site</a>.</p>
 
 <h2 id="storage">Storage and disk space</h2>
 <p>Backups live in <code>wp-content/uploads/deltamove-backups</code>, which DeltaMove leaves out of every backup and restore. The folder is protected from web access on Apache and IIS, and file names contain a random part so they can't be guessed on nginx.</p>
@@ -65,7 +64,7 @@ BODY = f'''
 <ul><li>Treat a connection key like a password: anyone with it can replace or copy the site. If it leaks, click Regenerate key and reconnect your other sites.</li><li>The key itself never travels. Requests are signed with it, expire after ten minutes and can't be replayed.</li><li>Only restore backups and connect to sites you trust. A backup contains code and database content, just like installing a plugin from that person.</li><li>DeltaMove talks only to sites you connect and makes no other external requests.</li></ul>
 
 <h2 id="cli">Command line</h2>
-<p>Every action is available through WP-CLI.</p>
+<p>Every action is available through WP-CLI. For examples and scheduled backups with cron, see <a href="tutorial.html#cli">Tutorial, 11. Use WP-CLI</a> and <a href="tutorial.html#recipes">Everyday recipes</a>.</p>
 {"".join(f'{cmd(c)}<p>{d}</p>' for c,d in CLI)}
 
 <h2 id="troubleshooting">Troubleshooting</h2>
