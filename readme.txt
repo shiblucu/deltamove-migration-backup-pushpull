@@ -107,6 +107,10 @@ To push and pull instead:
 
 Yes. The [DeltaMove tutorial](https://deltamove.tawfiq.me/tutorial.html) walks through every task with a short video: backup and restore, connecting a local and a live site, pull, push, undo and more. The [documentation](https://deltamove.tawfiq.me/docs.html) lists every setting and command.
 
+= I run a WooCommerce store. What happens to new orders during a push? =
+
+A push replaces the whole database on the live site, so orders, customers and comments that arrived on the live site after your last pull are replaced by your local copy. To keep them, pull right before you push and put the shop in maintenance mode for those few minutes, or untick Database under What to include and push only your themes, plugins and other files. Undo puts the live site back exactly as it was before the push for 24 hours, but it doesn't merge orders from both sites.
+
 = What is not included in a backup? =
 
 wp-config.php and WordPress core files, which the destination keeps. Also cache and upgrade folders, the object-cache.php and advanced-cache.php drop-ins, other backup plugins' archive folders, `.git` and `node_modules` folders, must-use plugins and files that hosts add themselves (such as WP Engine's mysql.sql and Kinsta's must-use plugin), and DeltaMove itself. You can add your own under Skip files.
