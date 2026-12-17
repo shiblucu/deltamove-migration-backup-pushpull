@@ -87,6 +87,7 @@ GAL = [
 ]
 
 FAQ = [
+ ("I run a WooCommerce store. What happens to new orders during a push?", "A push replaces the whole database on the live site, so orders, customers and comments that arrived on the live site after your last pull are replaced by your local copy. To keep them, pull right before you push and put the shop in maintenance mode for those few minutes, or untick Database under What to include and push only your themes, plugins and other files. Undo puts the live site back exactly as it was before the push for 24 hours, but it doesn't merge orders from both sites."),
  ("Is there a size limit or a paid version?", "No. DeltaMove works in short steps and sends files in pieces, so sites of many gigabytes move the same way as small ones. There is no paid version and no feature is held back."),
  ("Do both sites need DeltaMove?", "Yes. Install it on the site you copy from and the site you copy to. For push and pull, the live site shows a connection key that you paste into your local site."),
  ("My local site isn't reachable from the internet. Can I still push?", "Yes. The local site always starts the transfer, so it works from behind a home router or a local-only address. No tunnel is needed."),
