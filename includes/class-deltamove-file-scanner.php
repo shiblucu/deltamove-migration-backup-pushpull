@@ -482,7 +482,7 @@ class DeltaMove_File_Scanner {
 	 */
 	private static function write( $out, $line ) {
 		if ( fwrite( $out, $line ) !== strlen( $line ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Could not write the file list. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not write the file list.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 

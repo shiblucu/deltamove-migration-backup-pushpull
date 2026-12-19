@@ -4,7 +4,7 @@ Tags: migration, backup, restore, clone, move
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,7 +85,7 @@ Each of these was moved with a backup and restore, a push and a pull between two
 
 * Plugins: WooCommerce 11.3 (products, orders and the order tables), Elementor 4.4 (page content and its generated CSS), Yoast SEO 28.9 (titles and its indexables table), Advanced Custom Fields 6.8, Gutenberg 24.5, Redirection 5.10, WP Super Cache 3.1, Two Factor 0.17 and Akismet 5.7.
 * Themes: Twenty Twenty-Five, Twenty Twenty-Four and Twenty Twenty-Three.
-* WordPress 7.1 on PHP 8.3 with MariaDB 10.11, plus WP Engine and Hostinger Cloud hosting.
+* WordPress 7.2 and 7.1 on PHP 8.3 with MariaDB, plus WP Engine and Hostinger Cloud hosting.
 
 == Installation ==
 
@@ -110,6 +110,18 @@ Yes. The [DeltaMove tutorial](https://deltamove.tawfiq.me/tutorial.html) walks t
 = I run a WooCommerce store. What happens to new orders during a push? =
 
 A push replaces the whole database on the live site, so orders, customers and comments that arrived on the live site after your last pull are replaced by your local copy. To keep them, pull right before you push and put the shop in maintenance mode for those few minutes, or untick Database under What to include and push only your themes, plugins and other files. Undo puts the live site back exactly as it was before the push for 24 hours, but it doesn't merge orders from both sites.
+
+= Does DeltaMove change links to the new address, or add redirects? =
+
+It changes links. Every copy of the old site address in the database, including inside serialized and JSON data, is replaced with the new one, so `staging.example.com` becomes `example.com` everywhere. It does not create redirects. Redirect rules made with a plugin such as Redirection are in the database, so they move with it.
+
+= What should I check after moving a site to its live domain? =
+
+DeltaMove replaces the addresses in the database and clears page builder CSS and the caches of common caching plugins. Caches outside WordPress are not cleared: purge your host's page cache and your CDN, such as Cloudflare, by hand. Then open a few pages, test a form, and on a shop, test one checkout.
+
+= Can I move only the database, or only my theme? =
+
+Yes. Under What to include, tick only the parts you want: database, media, plugins, themes or other files. For example, pull only the database to get the live content on your local site, or push only themes and plugins to publish code changes without touching the live site's orders, comments and users.
 
 = What is not included in a backup? =
 
@@ -207,7 +219,15 @@ A restore needs room for the backup file plus a second copy of the files being r
 
 = Why does connecting say the other site does not use https? =
 
-Push and pull carry your whole site, so DeltaMove only connects to a live site over https, where nobody on the network can read or change the transfer. Turn on SSL for that site (most hosts offer a free certificate), then copy its connection key again. Local development sites, such as .local, .test, localhost and private network addresses, may use plain http.
+Push and pull carry your whole site, so DeltaMove only connects to a live site over https, where nobody on the network can read or change the transfer. Turn on SSL for that site (most hosts offer a free certificate), make sure both addresses in Settings, then General, start with https://, then copy its connection key again. Local development sites, such as .local, .test, localhost and private network addresses, may use plain http.
+
+= Push or pull says the request was too large (HTTP 413) =
+
+The other site's web server limits the size of a single request. DeltaMove already sends smaller pieces when it sees this, so the message means the limit is unusually low. Ask that site's host to raise it to 8 MB or more (`client_max_body_size` on nginx, `LimitRequestBody` on Apache, or the upload limit of its firewall or CDN). Until then, make a backup on one site, download it, and restore it on the other.
+
+= A backup or restore says the disk is full =
+
+The message says how much space the server has left, when the host lets PHP see it. Delete old backups on the DeltaMove screen, or ask your host for more space; a restore needs about twice the size of what you move. If the server still has plenty of space, your hosting plan's file count limit (inodes) may be used up, or the folder may not be writable, which your host can check.
 
 = Can I push to a site using a self-signed certificate? =
 
@@ -222,6 +242,14 @@ DeltaMove verifies the certificates of live sites. For local addresses (.local, 
 5. A finished push, with a link to the other site and how to undo it.
 
 == Changelog ==
+
+= 1.0.3 =
+* Push and Pull buttons now have arrow icons and their own colours, so they are easy to tell apart.
+* Clearer messages when the disk is full: they say how much space is left and what to do.
+* Clearer messages when a firewall, a request size limit (HTTP 413) or a missing site (HTTP 404) stops a push or pull, including the fallback of moving the site with a backup file.
+* When this site's own firewall or web server sends back a page instead of DeltaMove's reply, the message now says so instead of a generic error.
+* Clearer steps when a site needs https for push and pull.
+* Readme: new questions about addresses and redirects, what to check after going live, moving only some parts, HTTP 413 and a full disk. Tested with WordPress 7.2.
 
 = 1.0.2 =
 * DeltaMove's folder in uploads is now named after the plugin: wp-content/uploads/deltamove-migration-backup-pushpull. The old deltamove-backups folder, with its backups and connections, is moved there automatically.
@@ -242,6 +270,9 @@ DeltaMove verifies the certificates of live sites. For local addresses (.local, 
 * Earlier test versions were called MoveKit. DeltaMove takes over their settings, backups and connections automatically.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Push and Pull button icons, and clearer messages for a full disk, firewalls, request size limits and https.
 
 = 1.0.2 =
 Safer restore and undo, and connection keys stored as data files. Existing connections keep working.

@@ -3,7 +3,7 @@
  * Plugin Name:       DeltaMove – Migration, Backup & Push/Pull
  * Plugin URI:        https://deltamove.tawfiq.me/
  * Description:       Back up, restore and migrate WordPress sites of any size, and push or pull a whole site between local and live sites, or between two live sites.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Tawfiqur Rahman
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DELTAMOVE_VERSION', '1.0.2' );
+define( 'DELTAMOVE_VERSION', '1.0.3' );
 define( 'DELTAMOVE_FILE', __FILE__ );
 define( 'DELTAMOVE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DELTAMOVE_URL', plugin_dir_url( __FILE__ ) );

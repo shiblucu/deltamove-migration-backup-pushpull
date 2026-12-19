@@ -142,7 +142,7 @@ class DeltaMove_Connection {
 				esc_html(
 					sprintf(
 						/* translators: %s: site address. */
-						__( '%s does not use https, so the transfer could be read or changed by others on the network. Turn on SSL for that site, then copy its connection key again.', 'deltamove-migration-backup-pushpull' ),
+						__( 'Push and pull need https for sites on the internet, and %s uses plain http, so the transfer could be read or changed by others on the way. On that site, turn on SSL (most hosts give a free certificate), set both addresses in Settings, then General, to start with https://, and copy its connection key again.', 'deltamove-migration-backup-pushpull' ),
 						$remote['url']
 					)
 				)

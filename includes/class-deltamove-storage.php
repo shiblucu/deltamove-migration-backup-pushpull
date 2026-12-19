@@ -380,7 +380,7 @@ class DeltaMove_Storage {
 			throw new DeltaMove_Exception( esc_html( $problem ) );
 		}
 		if ( ! self::append_file( $src, $part ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Could not save the upload. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not save the upload.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 		clearstatcache();
 		$current = filesize( $part );
@@ -471,6 +471,34 @@ class DeltaMove_Storage {
 			size_format( $need, 1 ),
 			size_format( $free, 1 )
 		);
+	}
+
+	/**
+	 * Explain a failed write. A write fails most often because the disk is
+	 * full, so say how much room is left when the host lets PHP see it, and
+	 * what to do about it.
+	 *
+	 * @param string $what What failed, as a full sentence.
+	 * @return string What to tell the user. Not escaped.
+	 */
+	public static function write_failed( $what ) {
+		$dir  = is_dir( self::dir() ) ? self::dir() : dirname( self::dir() );
+		$free = function_exists( 'disk_free_space' ) ? @disk_free_space( $dir ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Often disabled by hosts.
+		if ( false !== $free && $free < 64 * MB_IN_BYTES ) {
+			return $what . ' ' . sprintf(
+				/* translators: %s: free disk space, such as 12 MB. */
+				__( 'The server is out of disk space: only %s is left. Delete old backups on the DeltaMove screen, or ask your host for more space, then try again.', 'deltamove-migration-backup-pushpull' ),
+				size_format( $free, 1 )
+			);
+		}
+		if ( false !== $free ) {
+			return $what . ' ' . sprintf(
+				/* translators: %s: free disk space, such as 3 GB. */
+				__( 'The server reports %s of free disk space, so your hosting plan\'s storage or file limit (inodes) may be used up, or the folder may not be writable. Ask your host to check, then try again.', 'deltamove-migration-backup-pushpull' ),
+				size_format( $free, 1 )
+			);
+		}
+		return $what . ' ' . __( 'The disk is probably full, or your hosting plan\'s storage limit is used up. Delete old backups on the DeltaMove screen, or ask your host for more space, then try again.', 'deltamove-migration-backup-pushpull' );
 	}
 
 	/**

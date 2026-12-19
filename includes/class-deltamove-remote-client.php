@@ -319,7 +319,7 @@ class DeltaMove_Remote_Client {
 				esc_html(
 					sprintf(
 						/* translators: %s: site address. */
-						__( 'The web server of %s refuses uploads this large (HTTP 413), even in small pieces. Ask its host to raise the request size limit (client_max_body_size on nginx, LimitRequestBody on Apache) to at least 1 MB.', 'deltamove-migration-backup-pushpull' ),
+						__( 'The web server of %s turned the transfer away as too large (HTTP 413), even after DeltaMove made its pieces smaller. Ask that site\'s host to raise the request size limit to 8 MB or more (client_max_body_size on nginx, LimitRequestBody on Apache, or the upload limit of its firewall or CDN). Until then, you can make a backup on one site, download it, and restore it on the other.', 'deltamove-migration-backup-pushpull' ),
 						$this->remote['url']
 					)
 				),
@@ -455,6 +455,15 @@ class DeltaMove_Remote_Client {
 			$service = 'ModSecurity';
 		}
 
+		if ( 404 === $code && '' === $service ) {
+			// WordPress answers unknown REST routes with JSON, so a page here
+			// means the address doesn't lead to WordPress's REST API at all.
+			return sprintf(
+				/* translators: %s: site address. */
+				__( 'Nothing at %s answered as WordPress (HTTP 404). Check that the site is online at that address, and that the WordPress REST API at /wp-json/ is not turned off or redirected. If the site moved to a new address, copy its connection key again.', 'deltamove-migration-backup-pushpull' ),
+				$this->remote['url']
+			);
+		}
 		$message = sprintf(
 			/* translators: 1: site address, 2: HTTP status code. */
 			__( 'A firewall or security setting on %1$s blocked the request before it reached WordPress (HTTP %2$d).', 'deltamove-migration-backup-pushpull' ),
@@ -468,8 +477,9 @@ class DeltaMove_Remote_Client {
 		if ( '' !== $advice ) {
 			$message .= ' ' . $advice;
 		} else {
-			$message .= ' ' . __( 'Check the firewall or security plugin on that site, or ask the host to allow requests to /wp-json/deltamove/.', 'deltamove-migration-backup-pushpull' );
+			$message .= ' ' . __( 'Check the firewall or security plugin on that site (Wordfence, Sucuri, iThemes or Solid Security, All In One WP Security and similar), or ask the host to allow requests to /wp-json/deltamove/.', 'deltamove-migration-backup-pushpull' );
 		}
+		$message .= ' ' . __( 'If you can\'t change the firewall, move the site with a backup file instead: make a backup on one site, download it, and restore it on the other.', 'deltamove-migration-backup-pushpull' );
 		if ( '' !== $id ) {
 			/* translators: %s: request ID from the firewall. */
 			$message .= ' ' . sprintf( __( 'Request ID for the host: %s', 'deltamove-migration-backup-pushpull' ), $id );

@@ -214,7 +214,7 @@ class DeltaMove_DB_Exporter {
 
 	private static function write( $fh, $bytes ) {
 		if ( fwrite( $fh, $bytes ) !== strlen( $bytes ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Writing the database export failed. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Writing the database export failed.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 

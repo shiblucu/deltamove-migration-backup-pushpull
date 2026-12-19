@@ -29,10 +29,38 @@
 	function toError( e ) {
 		// Our own errors and REST permission errors won't change on retry.
 		var ours = !! ( e && e.code && /^(deltamove|rest)_/.test( e.code ) );
-		var err = new Error( ( e && e.message ) || __( 'Lost connection to the site.', 'deltamove-migration-backup-pushpull' ) );
+		var message = e && e.message;
+		if ( e && e.code === 'invalid_json' ) {
+			// A web page came back instead of DeltaMove's reply.
+			message = statusMessage( 0 );
+		}
+		var err = new Error( message || __( 'Lost connection to the site.', 'deltamove-migration-backup-pushpull' ) );
 		err.code = e && e.code;
 		err.fatal = ours;
 		return err;
+	}
+
+	/**
+	 * Explain a reply that came from the web server, a firewall or a CDN in
+	 * front of WordPress rather than from DeltaMove.
+	 *
+	 * @param {number} status HTTP status code, or 0 when unknown.
+	 */
+	function statusMessage( status ) {
+		if ( status === 413 ) {
+			return __( 'This site\'s web server turned the request away as too large (HTTP 413). DeltaMove tries smaller pieces by itself; if it keeps failing, ask your host to raise the request size limit to 8 MB or more (client_max_body_size on nginx, LimitRequestBody on Apache).', 'deltamove-migration-backup-pushpull' );
+		}
+		if ( status === 401 || status === 403 || status === 406 || status === 429 ) {
+			return sprintf(
+				/* translators: %d: HTTP status code. */
+				__( 'A firewall or security plugin on this site blocked DeltaMove\'s request (HTTP %d). Check its log for the blocked request and allow requests to /wp-json/deltamove/, or ask your host to.', 'deltamove-migration-backup-pushpull' ),
+				status
+			);
+		}
+		if ( status ) {
+			return sprintf( /* translators: %d: HTTP status code. */ __( 'The server returned an error (%d).', 'deltamove-migration-backup-pushpull' ), status );
+		}
+		return __( 'This site sent back a web page instead of DeltaMove\'s reply. Usually a firewall, a security plugin or an upload size limit stopped the request. Check the firewall or security plugin, or ask your host to allow requests to /wp-json/deltamove/.', 'deltamove-migration-backup-pushpull' );
 	}
 
 	/**
@@ -79,7 +107,7 @@
 					},
 					function () {
 						throw toError( {
-							message: sprintf( /* translators: %d: HTTP status code. */ __( 'The server returned an error (%d).', 'deltamove-migration-backup-pushpull' ), res.status ),
+							message: statusMessage( res.ok ? 0 : res.status ),
 						} );
 					}
 				);
@@ -894,6 +922,27 @@
 		return b;
 	}
 
+	/**
+	 * Put a small arrow icon in front of a button's label. Push points up
+	 * (this site goes out to the other one), pull points down (the other
+	 * site comes in). Decorative only: the label and aria-label stay.
+	 */
+	function addIcon( b, direction ) {
+		var ns = 'http://www.w3.org/2000/svg';
+		var svg = document.createElementNS( ns, 'svg' );
+		svg.setAttribute( 'class', 'deltamove-icon' );
+		svg.setAttribute( 'viewBox', '0 0 20 20' );
+		svg.setAttribute( 'width', '16' );
+		svg.setAttribute( 'height', '16' );
+		svg.setAttribute( 'aria-hidden', 'true' );
+		svg.setAttribute( 'focusable', 'false' );
+		var path = document.createElementNS( ns, 'path' );
+		path.setAttribute( 'd', direction === 'push' ? 'M10 13V3M5.5 7.5 10 3l4.5 4.5M4 17h12' : 'M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12' );
+		svg.appendChild( path );
+		b.insertBefore( svg, b.firstChild );
+		return b;
+	}
+
 	function cell( tr, text ) {
 		var td = document.createElement( 'td' );
 		td.textContent = text;
@@ -1202,13 +1251,13 @@
 			cell( tr, r.addedText );
 			var actions = cell( tr, '' );
 			actions.className = 'deltamove-row-actions';
-			var pull = button( __( 'Pull', 'deltamove-migration-backup-pushpull' ), 'button deltamove-pull' );
+			var pull = addIcon( button( __( 'Pull', 'deltamove-migration-backup-pushpull' ), 'button deltamove-pull' ), 'pull' );
 			pull.title = sprintf( /* translators: %s: site address. */ __( 'Replace this site with %s', 'deltamove-migration-backup-pushpull' ), r.url );
 			pull.setAttribute( 'aria-label', pull.title );
 			pull.onclick = function () {
 				startTransfer( r, 'pull' );
 			};
-			var push = button( __( 'Push', 'deltamove-migration-backup-pushpull' ), 'button deltamove-push' );
+			var push = addIcon( button( __( 'Push', 'deltamove-migration-backup-pushpull' ), 'button deltamove-push' ), 'push' );
 			push.title = sprintf( /* translators: %s: site address. */ __( 'Replace %s with this site', 'deltamove-migration-backup-pushpull' ), r.url );
 			push.setAttribute( 'aria-label', push.title );
 			push.onclick = function () {

@@ -388,7 +388,7 @@ abstract class DeltaMove_Job {
 		$file = $this->dir() . '/state.json';
 		$tmp  = $file . '.tmp';
 		if ( false === file_put_contents( $tmp, wp_json_encode( $this->state ) ) || ! @rename( $tmp, $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The result is checked below.
-			throw new DeltaMove_Exception( esc_html__( 'Could not save job progress. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not save job progress.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 

@@ -369,7 +369,7 @@ class DeltaMove_Remote_API {
 		$tmp = DeltaMove_Storage::dir() . '/chunk-' . bin2hex( random_bytes( 8 ) ) . '.part';
 		if ( false === file_put_contents( $tmp, $data ) ) {
 			wp_delete_file( $tmp );
-			return DeltaMove_REST::error( __( 'Could not save the upload. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			return DeltaMove_REST::error( DeltaMove_Storage::write_failed( __( 'Could not save the upload.', 'deltamove-migration-backup-pushpull' ) ) );
 		}
 		try {
 			// Room for the backup and for restoring it afterwards.

@@ -85,7 +85,7 @@ class DeltaMove_Archive_Writer {
 		while ( $written < $len ) {
 			$n = fwrite( $this->fh, 0 === $written ? $bytes : substr( $bytes, $written ) );
 			if ( false === $n || 0 === $n ) {
-				throw new DeltaMove_Exception( esc_html__( 'Writing the backup failed. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+				throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Writing the backup failed.', 'deltamove-migration-backup-pushpull' ) ) ) );
 			}
 			$written += $n;
 		}

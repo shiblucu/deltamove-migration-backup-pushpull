@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T05:53:27+00:00\n"
-"Project-Id-Version: DeltaMove – Migration, Backup & Push/Pull 1.0.2\n"
+"POT-Creation-Date: 2026-12-19T16:47:17+00:00\n"
+"Project-Id-Version: DeltaMove – Migration, Backup & Push/Pull 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/deltamove-migration-backup-pushpull\n"
 "X-Domain: deltamove-migration-backup-pushpull\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: deltamove-migration-backup-pushpull.php:4
-msgid "https://github.com/shiblucu/deltamove-migration-backup-pushpull"
+msgid "https://deltamove.tawfiq.me/"
 msgstr ""
 
 #. Description of the plugin
@@ -103,7 +103,7 @@ msgid "Saves what is selected under What to include into one file you can downlo
 msgstr ""
 
 #: includes/class-deltamove-admin.php:159
-#: assets/admin.js:1326
+#: assets/admin.js:1375
 msgid "Create backup"
 msgstr ""
 
@@ -195,12 +195,12 @@ msgid "This is a local site, which a live site cannot reach. To move it, paste t
 msgstr ""
 
 #: includes/class-deltamove-admin.php:234
-#: assets/admin.js:1294
+#: assets/admin.js:1343
 msgid "Show"
 msgstr ""
 
 #: includes/class-deltamove-admin.php:235
-#: assets/admin.js:1270
+#: assets/admin.js:1319
 msgid "Copy"
 msgstr ""
 
@@ -335,7 +335,7 @@ msgid "Could not reopen backup file %s"
 msgstr ""
 
 #: includes/class-deltamove-archive-writer.php:88
-msgid "Writing the backup failed. The disk may be full."
+msgid "Writing the backup failed."
 msgstr ""
 
 #. translators: %s: detail.
@@ -356,7 +356,7 @@ msgstr ""
 #. translators: %s: site address.
 #: includes/class-deltamove-connection.php:145
 #, php-format
-msgid "%s does not use https, so the transfer could be read or changed by others on the network. Turn on SSL for that site, then copy its connection key again."
+msgid "Push and pull need https for sites on the internet, and %s uses plain http, so the transfer could be read or changed by others on the way. On that site, turn on SSL (most hosts give a free certificate), set both addresses in Settings, then General, to start with https://, and copy its connection key again."
 msgstr ""
 
 #: includes/class-deltamove-connection.php:162
@@ -418,7 +418,7 @@ msgid "Could not write the database export file."
 msgstr ""
 
 #: includes/class-deltamove-db-exporter.php:217
-msgid "Writing the database export failed. The disk may be full."
+msgid "Writing the database export failed."
 msgstr ""
 
 #: includes/class-deltamove-db.php:30
@@ -515,11 +515,8 @@ msgid "Backup complete"
 msgstr ""
 
 #: includes/class-deltamove-file-scanner.php:299
-msgid "Could not write the file list."
-msgstr ""
-
 #: includes/class-deltamove-file-scanner.php:485
-msgid "Could not write the file list. The disk may be full."
+msgid "Could not write the file list."
 msgstr ""
 
 #: includes/class-deltamove-import-job.php:41
@@ -560,7 +557,7 @@ msgid "Unpacking database"
 msgstr ""
 
 #: includes/class-deltamove-import-job.php:232
-msgid "Unpacking the database failed. The disk may be full."
+msgid "Unpacking the database failed."
 msgstr ""
 
 #: includes/class-deltamove-import-job.php:243
@@ -614,7 +611,7 @@ msgstr ""
 
 #: includes/class-deltamove-import-job.php:737
 #: includes/class-deltamove-undo.php:181
-msgid "Could not record restored files. The disk may be full."
+msgid "Could not record restored files."
 msgstr ""
 
 #. translators: %s: file path.
@@ -654,7 +651,7 @@ msgstr ""
 #. translators: %s: file path.
 #: includes/class-deltamove-import-job.php:938
 #, php-format
-msgid "Writing %s failed. The disk may be full."
+msgid "Writing %s failed."
 msgstr ""
 
 #. translators: 1: constraint name, 2: table name.
@@ -668,8 +665,8 @@ msgid "Restore complete. Log in with the username and password from the site you
 msgstr ""
 
 #: includes/class-deltamove-import-job.php:1196
-#: assets/admin.js:399
-#: assets/admin.js:404
+#: assets/admin.js:427
+#: assets/admin.js:432
 msgid "Restore complete."
 msgstr ""
 
@@ -720,7 +717,7 @@ msgid "Unexpected error: %1$s (%2$s:%3$d)"
 msgstr ""
 
 #: includes/class-deltamove-job.php:391
-msgid "Could not save job progress. The disk may be full."
+msgid "Could not save job progress."
 msgstr ""
 
 #: includes/class-deltamove-parts.php:24
@@ -757,8 +754,9 @@ msgstr ""
 
 #: includes/class-deltamove-remote-api.php:372
 #: includes/class-deltamove-rest.php:596
+#: includes/class-deltamove-storage.php:343
 #: includes/class-deltamove-storage.php:383
-msgid "Could not save the upload. The disk may be full."
+msgid "Could not save the upload."
 msgstr ""
 
 #: includes/class-deltamove-remote-client.php:117
@@ -778,7 +776,7 @@ msgstr ""
 #. translators: %s: site address.
 #: includes/class-deltamove-remote-client.php:322
 #, php-format
-msgid "The web server of %s refuses uploads this large (HTTP 413), even in small pieces. Ask its host to raise the request size limit (client_max_body_size on nginx, LimitRequestBody on Apache) to at least 1 MB."
+msgid "The web server of %s turned the transfer away as too large (HTTP 413), even after DeltaMove made its pieces smaller. Ask that site's host to raise the request size limit to 8 MB or more (client_max_body_size on nginx, LimitRequestBody on Apache, or the upload limit of its firewall or CDN). Until then, you can make a backup on one site, download it, and restore it on the other."
 msgstr ""
 
 #. translators: %s: site address.
@@ -828,24 +826,34 @@ msgstr ""
 msgid "In Wordfence on that site, check Tools, then Live Traffic, and allowlist the blocked request."
 msgstr ""
 
+#. translators: %s: site address.
+#: includes/class-deltamove-remote-client.php:463
+#, php-format
+msgid "Nothing at %s answered as WordPress (HTTP 404). Check that the site is online at that address, and that the WordPress REST API at /wp-json/ is not turned off or redirected. If the site moved to a new address, copy its connection key again."
+msgstr ""
+
 #. translators: 1: site address, 2: HTTP status code.
-#: includes/class-deltamove-remote-client.php:460
+#: includes/class-deltamove-remote-client.php:469
 #, php-format
 msgid "A firewall or security setting on %1$s blocked the request before it reached WordPress (HTTP %2$d)."
 msgstr ""
 
 #. translators: %s: name of a firewall or security service.
-#: includes/class-deltamove-remote-client.php:466
+#: includes/class-deltamove-remote-client.php:475
 #, php-format
 msgid "It was blocked by %s."
 msgstr ""
 
-#: includes/class-deltamove-remote-client.php:471
-msgid "Check the firewall or security plugin on that site, or ask the host to allow requests to /wp-json/deltamove/."
+#: includes/class-deltamove-remote-client.php:480
+msgid "Check the firewall or security plugin on that site (Wordfence, Sucuri, iThemes or Solid Security, All In One WP Security and similar), or ask the host to allow requests to /wp-json/deltamove/."
+msgstr ""
+
+#: includes/class-deltamove-remote-client.php:482
+msgid "If you can't change the firewall, move the site with a backup file instead: make a backup on one site, download it, and restore it on the other."
 msgstr ""
 
 #. translators: %s: request ID from the firewall.
-#: includes/class-deltamove-remote-client.php:475
+#: includes/class-deltamove-remote-client.php:485
 #, php-format
 msgid "Request ID for the host: %s"
 msgstr ""
@@ -908,16 +916,12 @@ msgstr ""
 msgid "DeltaMove needs 64-bit PHP, and this server runs 32-bit PHP. Ask your host to switch to 64-bit PHP."
 msgstr ""
 
-#: includes/class-deltamove-storage.php:343
-msgid "Could not save the upload."
-msgstr ""
-
 #: includes/class-deltamove-storage.php:366
 msgid "Invalid upload."
 msgstr ""
 
 #: includes/class-deltamove-storage.php:369
-#: assets/admin.js:830
+#: assets/admin.js:858
 msgid "Choose a .deltamove backup file."
 msgstr ""
 
@@ -929,6 +933,22 @@ msgstr ""
 #: includes/class-deltamove-storage.php:470
 #, php-format
 msgid "Not enough disk space: this needs about %1$s free, but the server has %2$s. Delete old backups or ask your host for more space."
+msgstr ""
+
+#. translators: %s: free disk space, such as 12 MB.
+#: includes/class-deltamove-storage.php:490
+#, php-format
+msgid "The server is out of disk space: only %s is left. Delete old backups on the DeltaMove screen, or ask your host for more space, then try again."
+msgstr ""
+
+#. translators: %s: free disk space, such as 3 GB.
+#: includes/class-deltamove-storage.php:497
+#, php-format
+msgid "The server reports %s of free disk space, so your hosting plan's storage or file limit (inodes) may be used up, or the folder may not be writable. Ask your host to check, then try again."
+msgstr ""
+
+#: includes/class-deltamove-storage.php:501
+msgid "The disk is probably full, or your hosting plan's storage limit is used up. Delete old backups on the DeltaMove screen, or ask your host for more space, then try again."
 msgstr ""
 
 #. translators: %s: site address.
@@ -982,7 +1002,7 @@ msgid "Could not save the download. Check that the uploads folder is writable."
 msgstr ""
 
 #: includes/class-deltamove-transfer-job.php:371
-msgid "Saving the download failed. The disk may be full."
+msgid "Saving the download failed."
 msgstr ""
 
 #: includes/class-deltamove-transfer-job.php:385
@@ -994,8 +1014,8 @@ msgid "Restoring on this site"
 msgstr ""
 
 #: includes/class-deltamove-transfer-job.php:432
-#: assets/admin.js:542
-#: assets/admin.js:565
+#: assets/admin.js:570
+#: assets/admin.js:593
 msgid "Push complete."
 msgstr ""
 
@@ -1004,8 +1024,8 @@ msgid "Pull complete. Log in with the username and password from the site you pu
 msgstr ""
 
 #: includes/class-deltamove-transfer-job.php:435
-#: assets/admin.js:553
 #: assets/admin.js:581
+#: assets/admin.js:609
 msgid "Pull complete."
 msgstr ""
 
@@ -1062,168 +1082,182 @@ msgid "%1$s: %2$s of %3$s"
 msgstr ""
 
 #: includes/class-deltamove-undo.php:168
-msgid "Could not save the undo information. The disk may be full."
+msgid "Could not save the undo information."
 msgstr ""
 
 #: includes/class-deltamove-undo.php:321
 msgid "There is no restore to undo. Undo is available for a day after a restore."
 msgstr ""
 
-#: assets/admin.js:32
+#: assets/admin.js:37
 msgid "Lost connection to the site."
 msgstr ""
 
+#: assets/admin.js:51
+msgid "This site's web server turned the request away as too large (HTTP 413). DeltaMove tries smaller pieces by itself; if it keeps failing, ask your host to raise the request size limit to 8 MB or more (client_max_body_size on nginx, LimitRequestBody on Apache)."
+msgstr ""
+
 #. translators: %d: HTTP status code.
-#: assets/admin.js:82
+#: assets/admin.js:56
+#, js-format
+msgid "A firewall or security plugin on this site blocked DeltaMove's request (HTTP %d). Check its log for the blocked request and allow requests to /wp-json/deltamove/, or ask your host to."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: assets/admin.js:61
 #, js-format
 msgid "The server returned an error (%d)."
 msgstr ""
 
+#: assets/admin.js:63
+msgid "This site sent back a web page instead of DeltaMove's reply. Usually a firewall, a security plugin or an upload size limit stopped the request. Check the firewall or security plugin, or ask your host to allow requests to /wp-json/deltamove/."
+msgstr ""
+
 #. translators: 1: error message, 2: seconds.
-#: assets/admin.js:113
+#: assets/admin.js:141
 #, js-format
 msgid "%1$s Retrying in %2$d seconds…"
 msgstr ""
 
-#: assets/admin.js:162
+#: assets/admin.js:190
 msgid "Select at least one item under What to include."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:173
+#: assets/admin.js:201
 #, js-format
 msgid "This replaces the database and wp-content files of %s."
 msgstr ""
 
 #. translators: 1: site address, 2: list such as Database, Media.
-#: assets/admin.js:175
+#: assets/admin.js:203
 #, js-format
 msgid "This replaces only these parts of %1$s: %2$s."
 msgstr ""
 
-#: assets/admin.js:197
+#: assets/admin.js:225
 msgid "Starting…"
 msgstr ""
 
 #. translators: %d: percentage.
-#: assets/admin.js:213
+#: assets/admin.js:241
 #, js-format
 msgid "%d%% done."
 msgstr ""
 
 #. translators: %d: number of warnings.
-#: assets/admin.js:247
+#: assets/admin.js:275
 #, js-format
 msgid "Warnings (%d)"
 msgstr ""
 
-#: assets/admin.js:269
+#: assets/admin.js:297
 msgid "Something went wrong."
 msgstr ""
 
 #. translators: %s: time left, such as 4:32.
-#: assets/admin.js:309
+#: assets/admin.js:337
 #, js-format
 msgid "%s left before the transfer pauses."
 msgstr ""
 
 #. translators: %s: date and time.
-#: assets/admin.js:366
+#: assets/admin.js:394
 #, js-format
 msgid "Not what you expected? After logging in, you can undo the restore on the DeltaMove screen until %s."
 msgstr ""
 
-#: assets/admin.js:374
+#: assets/admin.js:402
 msgid "Backup failed."
 msgstr ""
 
-#: assets/admin.js:380
+#: assets/admin.js:408
 msgid "Backup complete."
 msgstr ""
 
 #. translators: 1: number of tables, 2: number of files.
-#: assets/admin.js:381
+#: assets/admin.js:409
 #, js-format
 msgid "%1$d tables and %2$d files."
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:383
-#: assets/admin.js:943
+#: assets/admin.js:411
+#: assets/admin.js:992
 #, js-format
 msgid "Download %s"
 msgstr ""
 
-#: assets/admin.js:394
+#: assets/admin.js:422
 msgid "Restore failed."
 msgstr ""
 
-#: assets/admin.js:405
+#: assets/admin.js:433
 msgid "Log in with the username and password from the site you restored."
 msgstr ""
 
-#: assets/admin.js:406
-#: assets/admin.js:588
-#: assets/admin.js:1146
+#: assets/admin.js:434
+#: assets/admin.js:616
+#: assets/admin.js:1195
 msgid "Log in"
 msgstr ""
 
-#: assets/admin.js:418
+#: assets/admin.js:446
 msgid "Creating backup"
 msgstr ""
 
 #. translators: %s: list such as Database, Media.
-#: assets/admin.js:418
+#: assets/admin.js:446
 #, js-format
 msgid "Creating backup of %s"
 msgstr ""
 
-#: assets/admin.js:440
+#: assets/admin.js:468
 msgid "This can't go ahead:"
 msgstr ""
 
-#: assets/admin.js:461
+#: assets/admin.js:489
 msgid "Please note:"
 msgstr ""
 
 #. translators: 1: file name, 2: source site address, 3: this site's address.
-#: assets/admin.js:481
+#: assets/admin.js:509
 #, js-format
 msgid "Restore %1$s from %2$s over %3$s?"
 msgstr ""
 
-#: assets/admin.js:484
+#: assets/admin.js:512
 msgid "Afterwards you log in with the username and password from the restored site."
 msgstr ""
 
-#: assets/admin.js:485
+#: assets/admin.js:513
 msgid "This is a live site. Visitors see the restored site as soon as it finishes."
 msgstr ""
 
-#: assets/admin.js:489
+#: assets/admin.js:517
 msgid "You can undo this restore for a day. The earlier restore can then no longer be undone."
 msgstr ""
 
-#: assets/admin.js:490
+#: assets/admin.js:518
 msgid "You can undo this restore for a day."
 msgstr ""
 
-#: assets/admin.js:495
+#: assets/admin.js:523
 msgid "Restoring backup"
 msgstr ""
 
-#: assets/admin.js:515
+#: assets/admin.js:543
 msgid "The transfer failed."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:521
+#: assets/admin.js:549
 #, js-format
 msgid "Uploads were not copied. Missing images are shown from %s."
 msgstr ""
 
 #. translators: %s: number of files.
-#: assets/admin.js:528
+#: assets/admin.js:556
 #, js-format
 msgid "Left out %s file that was already the same on both sites."
 msgid_plural "Left out %s files that were already the same on both sites."
@@ -1231,400 +1265,400 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: site address.
-#: assets/admin.js:537
+#: assets/admin.js:565
 #, js-format
 msgid "To put %s back as it was, use Undo on its DeltaMove screen within a day."
 msgstr ""
 
 #. translators: 1: list such as Database, Media, 2: site address.
-#: assets/admin.js:543
+#: assets/admin.js:571
 #, js-format
 msgid "Sent %1$s to %2$s."
 msgstr ""
 
 #. translators: 1: list such as Database, Media, 2: site address.
-#: assets/admin.js:554
+#: assets/admin.js:582
 #, js-format
 msgid "Copied %1$s from %2$s."
 msgstr ""
 
 #. translators: 1: list such as Database, Media, 2: site address.
-#: assets/admin.js:568
+#: assets/admin.js:596
 #, js-format
 msgid "Sent %1$s to %2$s. Log in there with this site's username and password."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:569
+#: assets/admin.js:597
 #, js-format
 msgid "%s is now a copy of this site. Log in there with this site's username and password."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:573
+#: assets/admin.js:601
 #, js-format
 msgid "Open %s"
 msgstr ""
 
 #. translators: 1: list such as Database, Media, 2: site address.
-#: assets/admin.js:584
+#: assets/admin.js:612
 #, js-format
 msgid "Copied %1$s from %2$s. Log in with the username and password from that site."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:585
+#: assets/admin.js:613
 #, js-format
 msgid "This site is now a copy of %s. Log in with the username and password from that site."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:617
+#: assets/admin.js:645
 #, js-format
 msgid "Push this site to %s?"
 msgstr ""
 
 #. translators: 1: other site's address, 2: this site's address.
-#: assets/admin.js:618
+#: assets/admin.js:646
 #, js-format
 msgid "Pull %1$s into %2$s?"
 msgstr ""
 
-#: assets/admin.js:622
+#: assets/admin.js:650
 msgid "Each site keeps its own address."
 msgstr ""
 
-#: assets/admin.js:626
+#: assets/admin.js:654
 msgid "Afterwards you log in there with this site's username and password."
 msgstr ""
 
-#: assets/admin.js:627
+#: assets/admin.js:655
 msgid "Afterwards you log in with the username and password from the other site."
-msgstr ""
-
-#. translators: %s: site address.
-#: assets/admin.js:632
-#, js-format
-msgid "%s is a live site. Visitors see this site's content there as soon as the push finishes."
-msgstr ""
-
-#: assets/admin.js:633
-msgid "This is a live site. Visitors see the pulled site as soon as it finishes."
-msgstr ""
-
-#. translators: %s: site address.
-#: assets/admin.js:638
-#, js-format
-msgid "You can undo it for a day on the DeltaMove screen of %s."
-msgstr ""
-
-#: assets/admin.js:639
-msgid "You can undo it for a day."
-msgstr ""
-
-#. translators: %s: site address.
-#: assets/admin.js:644
-#, js-format
-msgid "Pushing to %s"
-msgstr ""
-
-#. translators: %s: site address.
-#: assets/admin.js:644
-#, js-format
-msgid "Pulling from %s"
 msgstr ""
 
 #. translators: %s: site address.
 #: assets/admin.js:660
 #, js-format
+msgid "%s is a live site. Visitors see this site's content there as soon as the push finishes."
+msgstr ""
+
+#: assets/admin.js:661
+msgid "This is a live site. Visitors see the pulled site as soon as it finishes."
+msgstr ""
+
+#. translators: %s: site address.
+#: assets/admin.js:666
+#, js-format
+msgid "You can undo it for a day on the DeltaMove screen of %s."
+msgstr ""
+
+#: assets/admin.js:667
+msgid "You can undo it for a day."
+msgstr ""
+
+#. translators: %s: site address.
+#: assets/admin.js:672
+#, js-format
+msgid "Pushing to %s"
+msgstr ""
+
+#. translators: %s: site address.
+#: assets/admin.js:672
+#, js-format
+msgid "Pulling from %s"
+msgstr ""
+
+#. translators: %s: site address.
+#: assets/admin.js:688
+#, js-format
 msgid "Push to %s is paused."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:661
+#: assets/admin.js:689
 #, js-format
 msgid "Pull from %s is paused."
 msgstr ""
 
-#: assets/admin.js:665
+#: assets/admin.js:693
 msgid "Resume"
 msgstr ""
 
-#: assets/admin.js:667
+#: assets/admin.js:695
 msgid "Clean up"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:678
-#: assets/admin.js:749
+#: assets/admin.js:706
+#: assets/admin.js:777
 #, js-format
 msgid "Resuming push to %s"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:679
-#: assets/admin.js:751
+#: assets/admin.js:707
+#: assets/admin.js:779
 #, js-format
 msgid "Resuming pull from %s"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:696
+#: assets/admin.js:724
 #, js-format
 msgid "Clean up the unfinished transfer? This deletes its temporary backup files and unfinished database tables on this site and on %s. Neither site's content is changed."
 msgstr ""
 
-#: assets/admin.js:706
+#: assets/admin.js:734
 msgid "Cleaned up."
 msgstr ""
 
 #. translators: %d: percentage.
-#: assets/admin.js:725
+#: assets/admin.js:753
 #, js-format
 msgid "It stopped at %d%% because the connection was lost."
 msgstr ""
 
-#: assets/admin.js:747
+#: assets/admin.js:775
 msgid "Resuming restore"
 msgstr ""
 
-#: assets/admin.js:753
+#: assets/admin.js:781
 msgid "Resuming backup"
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:834
+#: assets/admin.js:862
 #, js-format
 msgid "Uploading %s"
 msgstr ""
 
 #. translators: 1: amount sent, 2: total size.
-#: assets/admin.js:865
+#: assets/admin.js:893
 #, js-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: assets/admin.js:879
+#: assets/admin.js:907
 msgid "Upload complete."
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:880
+#: assets/admin.js:908
 #, js-format
 msgid "%s is ready to restore."
 msgstr ""
 
-#: assets/admin.js:911
+#: assets/admin.js:960
 msgid "No backups yet."
 msgstr ""
 
-#: assets/admin.js:930
+#: assets/admin.js:979
 msgid "Incomplete or damaged"
 msgstr ""
 
-#: assets/admin.js:942
+#: assets/admin.js:991
 msgid "Download"
 msgstr ""
 
-#: assets/admin.js:944
+#: assets/admin.js:993
 msgid "Copy link"
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:945
+#: assets/admin.js:994
 #, js-format
 msgid "Copy a temporary download link for %s"
 msgstr ""
 
-#: assets/admin.js:949
+#: assets/admin.js:998
 msgid "Restore"
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:950
+#: assets/admin.js:999
 #, js-format
 msgid "Restore %s"
 msgstr ""
 
-#: assets/admin.js:966
+#: assets/admin.js:1015
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:967
+#: assets/admin.js:1016
 #, js-format
 msgid "Delete %s"
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:969
+#: assets/admin.js:1018
 #, js-format
 msgid "Delete %s? This cannot be undone."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: assets/admin.js:994
+#: assets/admin.js:1043
 #, js-format
 msgid "The server answered %d instead of the file."
 msgstr ""
 
-#: assets/admin.js:1000
+#: assets/admin.js:1049
 msgid "The server stopped sending the file part way."
 msgstr ""
 
 #. translators: 1: percent, 2: file name.
-#: assets/admin.js:1037
+#: assets/admin.js:1086
 #, js-format
 msgid "Downloading %2$s: %1$d%%. Keep this page open."
 msgstr ""
 
 #. translators: %s: file name.
-#: assets/admin.js:1049
+#: assets/admin.js:1098
 #, js-format
 msgid "Downloaded %s and checked that every byte arrived."
 msgstr ""
 
-#: assets/admin.js:1058
+#: assets/admin.js:1107
 msgid "Download failed."
 msgstr ""
 
-#: assets/admin.js:1058
+#: assets/admin.js:1107
 msgid "You can also copy the file from wp-content/uploads/deltamove-migration-backup-pushpull with SFTP or your host's file manager."
 msgstr ""
 
 #. translators: %d: number of minutes.
-#: assets/admin.js:1069
+#: assets/admin.js:1118
 #, js-format
 msgid "Link copied. It works without logging in for %d minute, so share it only with yourself."
 msgid_plural "Link copied. It works without logging in for %d minutes, so share it only with yourself."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin.js:1077
-#: assets/admin.js:1080
+#: assets/admin.js:1126
+#: assets/admin.js:1129
 msgid "Copy this download link:"
 msgstr ""
 
 #. translators: %s: date and time.
-#: assets/admin.js:1109
+#: assets/admin.js:1158
 #, js-format
 msgid "The last restore can be undone until %s."
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1111
+#: assets/admin.js:1160
 #, js-format
 msgid "It replaced this site with a copy of %s. Undo puts back what this site had before."
 msgstr ""
 
-#: assets/admin.js:1113
+#: assets/admin.js:1162
 msgid "Undo restore"
 msgstr ""
 
-#: assets/admin.js:1115
+#: assets/admin.js:1164
 msgid "Keep the restore"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1131
+#: assets/admin.js:1180
 #, js-format
 msgid "Undo the restore of %s? This puts back the database and files this site had before it, and removes the files the restore added."
 msgstr ""
 
-#: assets/admin.js:1137
+#: assets/admin.js:1186
 msgid "Undoing the restore"
 msgstr ""
 
-#: assets/admin.js:1142
+#: assets/admin.js:1191
 msgid "The restore was undone."
 msgstr ""
 
-#: assets/admin.js:1145
+#: assets/admin.js:1194
 msgid "Log in with the username and password this site had before the restore."
 msgstr ""
 
 #. translators: %d: number of files.
-#: assets/admin.js:1152
+#: assets/admin.js:1201
 #, js-format
 msgid "%d file could not be put back. Check the folder permissions in wp-content. The original is kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
 msgid_plural "%d files could not be put back. Check the folder permissions in wp-content. The originals are kept in an \"unrestored-\" folder inside uploads/deltamove-migration-backup-pushpull."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin.js:1164
+#: assets/admin.js:1213
 msgid "Keep the restored site? The copy of what it replaced is deleted, and the restore can no longer be undone."
 msgstr ""
 
-#: assets/admin.js:1170
+#: assets/admin.js:1219
 msgid "The restore was kept."
 msgstr ""
 
-#: assets/admin.js:1192
+#: assets/admin.js:1241
 msgid "No connected sites yet. Paste a key above to connect one."
 msgstr ""
 
-#: assets/admin.js:1205
+#: assets/admin.js:1254
 msgid "Pull"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1206
+#: assets/admin.js:1255
 #, js-format
 msgid "Replace this site with %s"
 msgstr ""
 
-#: assets/admin.js:1211
+#: assets/admin.js:1260
 msgid "Push"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1212
+#: assets/admin.js:1261
 #, js-format
 msgid "Replace %s with this site"
 msgstr ""
 
-#: assets/admin.js:1217
+#: assets/admin.js:1266
 msgid "Disconnect"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1218
+#: assets/admin.js:1267
 #, js-format
 msgid "Disconnect %s"
 msgstr ""
 
 #. translators: %s: site address.
-#: assets/admin.js:1220
+#: assets/admin.js:1269
 #, js-format
 msgid "Disconnect %s? You can connect it again with its key."
 msgstr ""
 
-#: assets/admin.js:1253
+#: assets/admin.js:1302
 msgid "Connected. You can now push to or pull from that site."
 msgstr ""
 
-#: assets/admin.js:1257
+#: assets/admin.js:1306
 msgid "Could not connect."
 msgstr ""
 
-#: assets/admin.js:1268
+#: assets/admin.js:1317
 msgid "Copied"
 msgstr ""
 
-#: assets/admin.js:1294
+#: assets/admin.js:1343
 msgid "Hide"
 msgstr ""
 
-#: assets/admin.js:1298
+#: assets/admin.js:1347
 msgid "Create a new key? Sites connected with the current key stop working until you paste the new key into them."
 msgstr ""
 
-#: assets/admin.js:1304
+#: assets/admin.js:1353
 msgid "New key created. Paste it into the sites that connect to this one."
 msgstr ""
 
 #. translators: %s: list such as Database, Media.
-#: assets/admin.js:1327
+#: assets/admin.js:1376
 #, js-format
 msgid "Back up %s"
 msgstr ""

@@ -368,7 +368,7 @@ class DeltaMove_Transfer_Job extends DeltaMove_Job {
 			fseek( $fh, $offset );
 			if ( fwrite( $fh, $data ) !== strlen( $data ) ) {
 				fclose( $fh );
-				throw new DeltaMove_Exception( esc_html__( 'Saving the download failed. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+				throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Saving the download failed.', 'deltamove-migration-backup-pushpull' ) ) ) );
 			}
 			$this->state['offset'] += strlen( $data );
 			$this->message( $this->transfer_message( __( 'Downloading backup from the other site', 'deltamove-migration-backup-pushpull' ) ) );

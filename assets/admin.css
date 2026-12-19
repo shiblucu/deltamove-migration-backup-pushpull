@@ -23,7 +23,13 @@
 .deltamove-key-row input { flex: 1; min-width: 0; }
 .deltamove-key-foot { min-height: 0 !important; margin: 8px 0 0; }
 .deltamove-remotes { margin-top: 4px; }
-.deltamove-row-actions .deltamove-pull, .deltamove-row-actions .deltamove-push { min-width: 64px; }
+.deltamove-row-actions .deltamove-pull, .deltamove-row-actions .deltamove-push { min-width: 64px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; vertical-align: middle; }
+.deltamove-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wp-core-ui .deltamove-row-actions .deltamove-push { background: #fcc63f; border-color: #d9a21c; color: #3b2a00; }
+.wp-core-ui .deltamove-row-actions .deltamove-push:hover, .wp-core-ui .deltamove-row-actions .deltamove-push:focus { background: #f5b820; border-color: #b8860b; color: #2a1e00; }
+.wp-core-ui .deltamove-row-actions .deltamove-pull { background: #53d99b; border-color: #2fb87a; color: #05351f; }
+.wp-core-ui .deltamove-row-actions .deltamove-pull:hover, .wp-core-ui .deltamove-row-actions .deltamove-pull:focus { background: #3fcb8a; border-color: #1f9a62; color: #03271a; }
+.wp-core-ui .deltamove-row-actions .deltamove-push:focus, .wp-core-ui .deltamove-row-actions .deltamove-pull:focus { box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1; }
 .deltamove-table td { vertical-align: middle; }
 .deltamove-row-actions { text-align: right; white-space: nowrap; }
 .deltamove-row-actions .deltamove-delete { color: #b32d2e; margin-left: 8px; vertical-align: middle; }

@@ -229,7 +229,7 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 			}
 			fseek( $fh, $rec['offset'] );
 			if ( fwrite( $fh, $rec['data'] ) !== strlen( $rec['data'] ) ) {
-				throw new DeltaMove_Exception( esc_html__( 'Unpacking the database failed. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+				throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Unpacking the database failed.', 'deltamove-migration-backup-pushpull' ) ) ) );
 			}
 			$this->state['pos'] = $rec['next'];
 		}
@@ -734,7 +734,7 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 	 */
 	private function staged( $type, $rel ) {
 		if ( false === file_put_contents( $this->dir() . '/staged.txt', $type . "\t" . $rel . "\n", FILE_APPEND ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Could not record restored files. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not record restored files.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 
@@ -935,7 +935,7 @@ class DeltaMove_Import_Job extends DeltaMove_Job {
 		fseek( $fh, $rec['offset'] );
 		if ( fwrite( $fh, $rec['data'] ) !== strlen( $rec['data'] ) ) {
 			fclose( $fh );
-			throw new DeltaMove_Exception( esc_html( sprintf( /* translators: %s: file path. */ __( 'Writing %s failed. The disk may be full.', 'deltamove-migration-backup-pushpull' ), $path ) ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( sprintf( /* translators: %s: file path. */ __( 'Writing %s failed.', 'deltamove-migration-backup-pushpull' ), $path ) ) ) );
 		}
 		fclose( $fh );
 

@@ -593,7 +593,7 @@ class DeltaMove_REST {
 				$plain = DeltaMove_Storage::dir() . '/chunk-' . bin2hex( random_bytes( 8 ) ) . '.part';
 				if ( false === file_put_contents( $plain, $data ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Backups are written in pieces with plain PHP file functions.
 					wp_delete_file( $plain );
-					return self::error( __( 'Could not save the upload. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+					return self::error( DeltaMove_Storage::write_failed( __( 'Could not save the upload.', 'deltamove-migration-backup-pushpull' ) ) );
 				}
 				unset( $data );
 				$src = $plain;

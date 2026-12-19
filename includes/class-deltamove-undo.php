@@ -165,7 +165,7 @@ class DeltaMove_Undo {
 			)
 		);
 		if ( false === file_put_contents( $dir . '/info.json', wp_json_encode( $info ) ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Could not save the undo information. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not save the undo information.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 
@@ -178,7 +178,7 @@ class DeltaMove_Undo {
 	public static function note( $type, $rel ) {
 		$dir = self::dir( true );
 		if ( false === file_put_contents( $dir . '/placed.txt', $type . "\t" . $rel . "\n", FILE_APPEND ) ) {
-			throw new DeltaMove_Exception( esc_html__( 'Could not record restored files. The disk may be full.', 'deltamove-migration-backup-pushpull' ) );
+			throw new DeltaMove_Exception( esc_html( DeltaMove_Storage::write_failed( __( 'Could not record restored files.', 'deltamove-migration-backup-pushpull' ) ) ) );
 		}
 	}
 
